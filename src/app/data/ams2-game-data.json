@@ -1,11 +1,11 @@
 {
-  "bundledDataVersion": 3,
+  "bundledDataVersion": 4,
   "version": {
     "build_version": 1,
-    "protocol_version": 90,
+    "protocol_version": 99,
     "lua_version": 301
   },
-  "syncedAt": 1770266616673,
+  "syncedAt": 1797575566719,
   "lists": {
     "attributes/session": {
       "description": "Gameplay attributes associated with a session",
@@ -398,7 +398,19 @@
           "name": "QualifyPrivateSession",
           "type": "int8",
           "access": "ReadWrite",
-          "description": "Whether the qualifying session runs as a private session with cars isolated on track, and if so whether other classes are visible. The enum values are available via HTTP API at /api/list/enums/privatesession or in Lua global tables lists.enums.privatesession, PrivateSession and value_to_privatesession."
+          "description": "Should qualifying session be private. The enum values are available via HTTP API at /api/list/enums/privatesession or in Lua global tables lists.enums.privatesession, Weather and value_to_privatesession."
+        },
+        {
+          "name": "QualifyStintLimit",
+          "type": "int8",
+          "access": "ReadWrite",
+          "description": "Number of times drivers can leave the pits. (0) disabled, (1-15) number stints allowed"
+        },
+        {
+          "name": "QualifyLapLimit",
+          "type": "int8",
+          "access": "ReadWrite",
+          "description": "Max number of laps drivers may complete in the session inc. in/out laps. (0) disabled, (3-15) the allowed lap count. NOTE: When QualifyStintLimit > 0 this limit applies per stint"
         },
         {
           "name": "RaceLength",
@@ -739,6 +751,24 @@
           "type": "int32",
           "access": "ReadOnly",
           "description": "Livery id used on the participant's vehicle. Latest vehicle+liveries list is available via HTTP API at /api/list/liveries and in Lua global tables lists.vehicles, id_to_vehicle and name_to_vehicle. It is not included in the Values and Types documentation."
+        },
+        {
+          "name": "BallastKg",
+          "type": "int32",
+          "access": "ReadOnly",
+          "description": "Configured ballast in kilograms for this participant."
+        },
+        {
+          "name": "PowerScalar",
+          "type": "int32",
+          "access": "ReadOnly",
+          "description": "Configured power scalar for this participant. Value is float * 1000."
+        },
+        {
+          "name": "DragScalar",
+          "type": "int32",
+          "access": "ReadOnly",
+          "description": "Configured drag scalar for this participant. Value is float * 1000."
         },
         {
           "name": "RacePosition",
@@ -1302,7 +1332,7 @@
         {
           "value": 1106030381,
           "name": "F-Ultimate",
-          "translated_name": "Formula Ultimate"
+          "translated_name": "Formula Ultimate Hybrid Gen2"
         },
         {
           "value": 1183960633,
@@ -1415,6 +1445,11 @@
           "translated_name": "Formula USA Gen2"
         },
         {
+          "value": -2134685000,
+          "name": "F-V10_Gen3",
+          "translated_name": "Formula V10 Gen3"
+        },
+        {
           "value": 227192681,
           "name": "F-Vintage_Gen2",
           "translated_name": "Formula Vintage Gen2"
@@ -1525,6 +1560,11 @@
           "translated_name": "ARC Camaro"
         },
         {
+          "value": -1299043169,
+          "name": "Trofeo_2005",
+          "translated_name": "Maserati Trofeo 2005"
+        },
+        {
           "value": -1296084638,
           "name": "Stock_USA_Gen2",
           "translated_name": "Stock USA Gen2"
@@ -1595,6 +1635,11 @@
           "translated_name": "Formula Junior"
         },
         {
+          "value": -1027000403,
+          "name": "F-V8_Gen2",
+          "translated_name": "Formula V8 Gen2"
+        },
+        {
           "value": -1016264564,
           "name": "TC70S",
           "translated_name": "GT Classics"
@@ -1603,6 +1648,11 @@
           "value": -962921788,
           "name": "TC60S",
           "translated_name": "Vintage Cars - Tier 1"
+        },
+        {
+          "value": -944188099,
+          "name": "F-V8_Gen1",
+          "translated_name": "Formula V8 Gen1"
         },
         {
           "value": -911791795,
@@ -1670,6 +1720,11 @@
           "translated_name": "Copa Montana"
         },
         {
+          "value": -502453437,
+          "name": "F-Ultimate_Gen1",
+          "translated_name": "Formula Ultimate Hybrid Gen1"
+        },
+        {
           "value": 382290110,
           "name": "G55Supercup",
           "translated_name": "G55 Supercup"
@@ -1683,11 +1738,6 @@
           "value": -382267785,
           "name": "Cat_Superlight",
           "translated_name": "Caterham Superlight"
-        },
-        {
-          "value": -299585121,
-          "name": "F-V12",
-          "translated_name": "Formula V12"
         },
         {
           "value": -217808338,
@@ -1717,7 +1767,7 @@
         {
           "value": -4032086,
           "name": "F-Reiza",
-          "translated_name": "Formula Reiza"
+          "translated_name": "Formula V8 Gen3"
         },
         {
           "value": 430049282,
@@ -1742,7 +1792,7 @@
         {
           "value": 49926370,
           "name": "F-Ultimate_Gen2",
-          "translated_name": "Formula Ultimate Gen2"
+          "translated_name": "Formula Ultimate Hybrid Gen3"
         },
         {
           "value": 520250275,
@@ -1763,6 +1813,11 @@
           "value": 719172364,
           "name": "F-Retro_Gen2",
           "translated_name": "Formula Retro Gen2"
+        },
+        {
+          "value": 730866387,
+          "name": "FE-G1",
+          "translated_name": "Formula Edge Gen1"
         },
         {
           "value": 776908952,
@@ -2000,6 +2055,26 @@
           "class": "F-3"
         },
         {
+          "id": -1261768631,
+          "name": "Formula Vintage Gen1 Model1",
+          "class": "F-Vintage_Gen1"
+        },
+        {
+          "id": 318400650,
+          "name": "Formula Vintage Gen1 Model2",
+          "class": "F-Vintage_Gen1"
+        },
+        {
+          "id": -1988395354,
+          "name": "Formula Vintage Gen2 Model1",
+          "class": "F-Vintage_Gen2"
+        },
+        {
+          "id": 617290135,
+          "name": "Formula Vintage Gen2 Model2",
+          "class": "F-Vintage_Gen2"
+        },
+        {
           "id": -489015418,
           "name": "McLaren Honda MP4/4",
           "class": "F-Classic_Gen2"
@@ -2085,26 +2160,6 @@
           "class": "F-Classic_Gen4"
         },
         {
-          "id": -1261768631,
-          "name": "Formula Vintage Gen1 Model1",
-          "class": "F-Vintage_Gen1"
-        },
-        {
-          "id": 318400650,
-          "name": "Formula Vintage Gen1 Model2",
-          "class": "F-Vintage_Gen1"
-        },
-        {
-          "id": -1988395354,
-          "name": "Formula Vintage Gen2 Model1",
-          "class": "F-Vintage_Gen2"
-        },
-        {
-          "id": 617290135,
-          "name": "Formula Vintage Gen2 Model2",
-          "class": "F-Vintage_Gen2"
-        },
-        {
           "id": -546064616,
           "name": "Formula HiTech Gen1 Model1",
           "class": "F-Hitech_Gen1"
@@ -2115,13 +2170,13 @@
           "class": "F-Hitech_Gen1"
         },
         {
-          "id": -1740598979,
-          "name": "Formula HiTech Gen1 Model3",
+          "id": 1820184336,
+          "name": "Formula HiTech Gen1 Model4",
           "class": "F-Hitech_Gen1"
         },
         {
-          "id": 1820184336,
-          "name": "Formula HiTech Gen1 Model4",
+          "id": -1740598979,
+          "name": "Formula HiTech Gen1 Model3",
           "class": "F-Hitech_Gen1"
         },
         {
@@ -2140,6 +2195,86 @@
           "class": "F-Hitech_Gen2"
         },
         {
+          "id": -1986131630,
+          "name": "Formula Edge Model1",
+          "class": "FE-G1"
+        },
+        {
+          "id": 1758947754,
+          "name": "Formula Edge Model2",
+          "class": "FE-G1"
+        },
+        {
+          "id": 1775904576,
+          "name": "Formula Edge Model3",
+          "class": "FE-G1"
+        },
+        {
+          "id": 884102371,
+          "name": "Formula V10 Gen1",
+          "class": "F-V10_Gen1"
+        },
+        {
+          "id": -1766950841,
+          "name": "McLaren Mercedes MP4/12",
+          "class": "F-V10_Gen1"
+        },
+        {
+          "id": -1260391192,
+          "name": "Formula V8 Gen1 Model1 (M)",
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": -2125823505,
+          "name": "Formula V8 Gen1 Model1 (B)",
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": 1107719042,
+          "name": "Formula V8 Gen2 Model1",
+          "class": "F-V8_Gen2"
+        },
+        {
+          "id": 523915852,
+          "name": "Formula V10 Gen2 (B)",
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": -2134341428,
+          "name": "Formula V10 Gen2 (M)",
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": -1485318279,
+          "name": "Formula V10 Gen3 Model1 (M)",
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": -456617409,
+          "name": "Formula V10 Gen3 Model1 (B)",
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1948072701,
+          "name": "Formula V8 Gen3",
+          "class": "F-Reiza"
+        },
+        {
+          "id": 1971065697,
+          "name": "Formula Ultimate Hybrid Gen1",
+          "class": "F-Ultimate_Gen1"
+        },
+        {
+          "id": -1142039519,
+          "name": "Formula Ultimate Hybrid Gen2",
+          "class": "F-Ultimate"
+        },
+        {
+          "id": 1947909519,
+          "name": "Formula Ultimate Hybrid Gen3",
+          "class": "F-Ultimate_Gen2"
+        },
+        {
           "id": 1609162502,
           "name": "Formula Junior",
           "class": "F-Junior"
@@ -2151,37 +2286,37 @@
         },
         {
           "id": -1201605905,
-          "name": "Brabham BT26A",
+          "name": "Formula Vintage Gen2 Model4",
           "class": "F-Vintage_Gen2"
         },
         {
           "id": 1061494025,
-          "name": "Lotus 49C",
+          "name": "Formula Vintage Gen2 Model3",
           "class": "F-Vintage_Gen2"
         },
         {
           "id": 435621847,
-          "name": "Lotus 72E",
+          "name": "Formula Retro Gen1 Model4",
           "class": "F-Retro_Gen1"
         },
         {
           "id": 1959097924,
-          "name": "Lotus Renault 98T",
+          "name": "Formula Classic Gen1 Model3",
           "class": "F-Classic_Gen1"
         },
         {
           "id": -1025098540,
-          "name": "Brabham BT44",
+          "name": "Formula Retro Gen1 Model3",
           "class": "F-Retro_Gen1"
         },
         {
           "id": 1437730287,
-          "name": "Formula Retro V8",
+          "name": "Formula Retro Gen1 Model1",
           "class": "F-Retro_Gen1"
         },
         {
           "id": -532210519,
-          "name": "Formula Retro V12",
+          "name": "Formula Retro Gen1 Model2",
           "class": "F-Retro_Gen1"
         },
         {
@@ -2191,27 +2326,27 @@
         },
         {
           "id": 369722929,
-          "name": "Formula Retro Gen2",
+          "name": "Formula Retro Gen2 Model1",
           "class": "F-Retro_Gen2"
         },
         {
           "id": 1439296671,
-          "name": "Lotus 79",
+          "name": "Formula Retro Gen2 Model2",
           "class": "F-Retro_Gen2"
         },
         {
           "id": 476615325,
-          "name": "Brabham Alfa Romeo BT46B",
+          "name": "Formula Retro Gen2 Model3",
           "class": "F-Retro_Gen2"
         },
         {
           "id": 240609990,
-          "name": "Brabham Cosworth BT49",
+          "name": "Formula Retro Gen2 Model4",
           "class": "F-Retro_Gen2"
         },
         {
           "id": 280856873,
-          "name": "Brabham BMW BT52",
+          "name": "Formula Retro Gen3 Model2",
           "class": "F-Retro_Gen3"
         },
         {
@@ -2260,41 +2395,6 @@
           "class": "F-Inter"
         },
         {
-          "id": 1948072701,
-          "name": "Formula V8 Gen3",
-          "class": "F-Reiza"
-        },
-        {
-          "id": -1142039519,
-          "name": "Formula Ultimate Hybrid Gen2",
-          "class": "F-Ultimate"
-        },
-        {
-          "id": 1947909519,
-          "name": "Formula Ultimate Hybrid Gen3",
-          "class": "F-Ultimate_Gen2"
-        },
-        {
-          "id": 523915852,
-          "name": "Formula V10 Gen2",
-          "class": "F-V10_Gen2"
-        },
-        {
-          "id": 884102371,
-          "name": "Formula V10 Gen1",
-          "class": "F-V10_Gen1"
-        },
-        {
-          "id": -1766950841,
-          "name": "McLaren Mercedes MP4/12",
-          "class": "F-V10_Gen1"
-        },
-        {
-          "id": -2053858829,
-          "name": "Formula V12",
-          "class": "F-V12"
-        },
-        {
           "id": -487937394,
           "name": "Iveco Stralis",
           "class": "CopaTruck"
@@ -2318,6 +2418,11 @@
           "id": -619309786,
           "name": "Vulkan Truck",
           "class": "CopaTruck"
+        },
+        {
+          "id": -1807987305,
+          "name": "Gillet Vertigo Streiff",
+          "class": "GTR_04"
         },
         {
           "id": 310900789,
@@ -2373,6 +2478,11 @@
           "id": 478471898,
           "name": "Ligier JS P4",
           "class": "LES_2025"
+        },
+        {
+          "id": -1064971214,
+          "name": "Lister Storm GTM",
+          "class": "GT1_05"
         },
         {
           "id": -215037480,
@@ -2505,6 +2615,11 @@
           "class": "GT4"
         },
         {
+          "id": -896466442,
+          "name": "Maserati GranSport Trofeo",
+          "class": "Trofeo_2005"
+        },
+        {
           "id": 1025465700,
           "name": "Maserati GT2 Stradale",
           "class": "Supercars"
@@ -2512,6 +2627,11 @@
         {
           "id": 1646202889,
           "name": "Maserati MC12 GT1",
+          "class": "GT1_05"
+        },
+        {
+          "id": 760386338,
+          "name": "Milano GT55",
           "class": "GT1_05"
         },
         {
@@ -2605,6 +2725,16 @@
           "class": "LMP2_Gen1"
         },
         {
+          "id": 2134184300,
+          "name": "Panoz Esperante GTLM",
+          "class": "GT2_05"
+        },
+        {
+          "id": -871253931,
+          "name": "Panoz Esperante GTR-1",
+          "class": "GT1"
+        },
+        {
           "id": -343023508,
           "name": "Nissan R390 GT1",
           "class": "GT1"
@@ -2623,6 +2753,16 @@
           "id": 65306143,
           "name": "Sauber Mercedes C9",
           "class": "Group C"
+        },
+        {
+          "id": 109500005,
+          "name": "Saleen S7-R GT1",
+          "class": "GT1_05"
+        },
+        {
+          "id": -1609635929,
+          "name": "Spyker C8 Spyder GT2-R",
+          "class": "GT2_05"
         },
         {
           "id": 1630268373,
@@ -2713,6 +2853,21 @@
           "id": 979672157,
           "name": "Copa Montana",
           "class": "Montana"
+        },
+        {
+          "id": -1611902643,
+          "name": "Formula V10 Gen3 Model2",
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": -1938396064,
+          "name": "Formula V8 Gen1 Model2",
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": -403158996,
+          "name": "Formula V8 Gen2 Model2",
+          "class": "F-V8_Gen2"
         },
         {
           "id": -1404228714,
@@ -2965,6 +3120,11 @@
           "class": "ARC_Cam"
         },
         {
+          "id": 1475475090,
+          "name": "TVR Tuscan T400R GT2",
+          "class": "GT2_05"
+        },
+        {
           "id": -1170240161,
           "name": "Volkswagen Polo",
           "class": "TSICup"
@@ -2985,6 +3145,21 @@
           "class": "TSICup"
         },
         {
+          "id": -845636149,
+          "name": "Lola B2K00 Ford-Cosworth",
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": 1305671580,
+          "name": "Lola B2K00 Mercedes-Benz",
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": -1883533152,
+          "name": "Lola B2K00 Toyota",
+          "class": "F-USA_Gen3"
+        },
+        {
           "id": -1477576480,
           "name": "Lola T95/00 Ford-Cosworth",
           "class": "F-USA_Gen1"
@@ -3000,18 +3175,23 @@
           "class": "F-USA_Gen2"
         },
         {
-          "id": -845636149,
-          "name": "Lola B2K00 Ford-Cosworth",
+          "id": 990042821,
+          "name": "Reynard 2Ki Ford-Cosworth",
           "class": "F-USA_Gen3"
         },
         {
-          "id": 1305671580,
-          "name": "Lola B2K00 Mercedes-Benz",
+          "id": 1530597907,
+          "name": "Reynard 2Ki Honda",
           "class": "F-USA_Gen3"
         },
         {
-          "id": -1883533152,
-          "name": "Lola B2K00 Toyota",
+          "id": 290327508,
+          "name": "Reynard 2Ki Mercedes-Benz",
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": -564338836,
+          "name": "Reynard 2Ki Toyota",
           "class": "F-USA_Gen3"
         },
         {
@@ -3048,26 +3228,6 @@
           "id": -1212556546,
           "name": "Reynard 98i Toyota",
           "class": "F-USA_Gen2"
-        },
-        {
-          "id": 990042821,
-          "name": "Reynard 2Ki Ford-Cosworth",
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": 1530597907,
-          "name": "Reynard 2Ki Honda",
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": 290327508,
-          "name": "Reynard 2Ki Mercedes-Benz",
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": -564338836,
-          "name": "Reynard 2Ki Toyota",
-          "class": "F-USA_Gen3"
         },
         {
           "id": 943684424,
@@ -4223,6 +4383,10 @@
             {
               "id": 61,
               "name": "Gunmetal Pearl"
+            },
+            {
+              "id": 65,
+              "name": "Carbon"
             }
           ],
           "class": "Supercars"
@@ -5080,6 +5244,186 @@
           "class": "F-3"
         },
         {
+          "id": -1261768631,
+          "name": "Formula Vintage Gen1 Model1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Bradley Motorsports #5"
+            },
+            {
+              "id": 51,
+              "name": "Bradley Motorsports #6"
+            },
+            {
+              "id": 52,
+              "name": "Team Hornsey #13"
+            },
+            {
+              "id": 53,
+              "name": "Team Hornsey #14"
+            },
+            {
+              "id": 54,
+              "name": "North Racing #15"
+            },
+            {
+              "id": 55,
+              "name": "North Racing #16"
+            },
+            {
+              "id": 56,
+              "name": "McLean G.P. #17"
+            },
+            {
+              "id": 57,
+              "name": "McLean G.P. #18"
+            },
+            {
+              "id": 58,
+              "name": "Royal Motorsports #19"
+            },
+            {
+              "id": 59,
+              "name": "Royal Motorsports #20"
+            }
+          ],
+          "class": "F-Vintage_Gen1"
+        },
+        {
+          "id": 318400650,
+          "name": "Formula Vintage Gen1 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Hoshino Racing Team #1"
+            },
+            {
+              "id": 51,
+              "name": "Dank Racing #2"
+            },
+            {
+              "id": 52,
+              "name": "EMS Racing #3"
+            },
+            {
+              "id": 53,
+              "name": "EMS Racing #4"
+            },
+            {
+              "id": 54,
+              "name": "Scuderia Forza #7"
+            },
+            {
+              "id": 55,
+              "name": "Scuderia Forza #8"
+            },
+            {
+              "id": 56,
+              "name": "Copper Motor Engineering #9"
+            },
+            {
+              "id": 57,
+              "name": "Copper Motor Engineering #10"
+            },
+            {
+              "id": 58,
+              "name": "Pheonix West Racing #11"
+            },
+            {
+              "id": 59,
+              "name": "Pheonix West Racing #12"
+            }
+          ],
+          "class": "F-Vintage_Gen1"
+        },
+        {
+          "id": -1988395354,
+          "name": "Formula Vintage Gen2 Model1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "EMS Racing #1"
+            },
+            {
+              "id": 51,
+              "name": "EMS Racing #2"
+            },
+            {
+              "id": 52,
+              "name": "Crown Motorsports #5"
+            },
+            {
+              "id": 53,
+              "name": "Crown Motorsports #6"
+            },
+            {
+              "id": 54,
+              "name": "McLean G.P. #7"
+            },
+            {
+              "id": 55,
+              "name": "McLean G.P. #8"
+            },
+            {
+              "id": 56,
+              "name": "Trent Motorsports #11"
+            },
+            {
+              "id": 57,
+              "name": "Trent Motorsports #12"
+            }
+          ],
+          "class": "F-Vintage_Gen2"
+        },
+        {
+          "id": 617290135,
+          "name": "Formula Vintage Gen2 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Scuderia Forza #9"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Forza #10"
+            },
+            {
+              "id": 52,
+              "name": "Royal Motorsports #13"
+            },
+            {
+              "id": 53,
+              "name": "Royal Motorsports #14"
+            },
+            {
+              "id": 54,
+              "name": "North Racing #15"
+            },
+            {
+              "id": 55,
+              "name": "North Racing #16"
+            },
+            {
+              "id": 56,
+              "name": "Rich Racing #17"
+            },
+            {
+              "id": 57,
+              "name": "Rich Racing #18"
+            },
+            {
+              "id": 58,
+              "name": "Dank Racing #21"
+            },
+            {
+              "id": 59,
+              "name": "Dank Racing #22"
+            }
+          ],
+          "class": "F-Vintage_Gen2"
+        },
+        {
           "id": -489015418,
           "name": "McLaren Honda MP4/4",
           "liveries": [
@@ -5623,186 +5967,6 @@
           "class": "F-Classic_Gen4"
         },
         {
-          "id": -1261768631,
-          "name": "Formula Vintage Gen1 Model1",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Bradley Motorsports #5"
-            },
-            {
-              "id": 51,
-              "name": "Bradley Motorsports #6"
-            },
-            {
-              "id": 52,
-              "name": "Team Hornsey #13"
-            },
-            {
-              "id": 53,
-              "name": "Team Hornsey #14"
-            },
-            {
-              "id": 54,
-              "name": "North Racing #15"
-            },
-            {
-              "id": 55,
-              "name": "North Racing #16"
-            },
-            {
-              "id": 56,
-              "name": "McLean G.P. #17"
-            },
-            {
-              "id": 57,
-              "name": "McLean G.P. #18"
-            },
-            {
-              "id": 58,
-              "name": "Royal Motorsports #19"
-            },
-            {
-              "id": 59,
-              "name": "Royal Motorsports #20"
-            }
-          ],
-          "class": "F-Vintage_Gen1"
-        },
-        {
-          "id": 318400650,
-          "name": "Formula Vintage Gen1 Model2",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Hoshino Racing Team #1"
-            },
-            {
-              "id": 51,
-              "name": "Dank Racing #2"
-            },
-            {
-              "id": 52,
-              "name": "EMS Racing #3"
-            },
-            {
-              "id": 53,
-              "name": "EMS Racing #4"
-            },
-            {
-              "id": 54,
-              "name": "Scuderia Forza #7"
-            },
-            {
-              "id": 55,
-              "name": "Scuderia Forza #8"
-            },
-            {
-              "id": 56,
-              "name": "Copper Motor Engineering #9"
-            },
-            {
-              "id": 57,
-              "name": "Copper Motor Engineering #10"
-            },
-            {
-              "id": 58,
-              "name": "Pheonix West Racing #11"
-            },
-            {
-              "id": 59,
-              "name": "Pheonix West Racing #12"
-            }
-          ],
-          "class": "F-Vintage_Gen1"
-        },
-        {
-          "id": -1988395354,
-          "name": "Formula Vintage Gen2 Model1",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "EMS Racing #1"
-            },
-            {
-              "id": 51,
-              "name": "EMS Racing #2"
-            },
-            {
-              "id": 52,
-              "name": "Crown Motorsports #5"
-            },
-            {
-              "id": 53,
-              "name": "Crown Motorsports #6"
-            },
-            {
-              "id": 54,
-              "name": "McLean G.P. #7"
-            },
-            {
-              "id": 55,
-              "name": "McLean G.P. #8"
-            },
-            {
-              "id": 56,
-              "name": "Trent Motorsports #11"
-            },
-            {
-              "id": 57,
-              "name": "Trent Motorsports #12"
-            }
-          ],
-          "class": "F-Vintage_Gen2"
-        },
-        {
-          "id": 617290135,
-          "name": "Formula Vintage Gen2 Model2",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Scuderia Forza #9"
-            },
-            {
-              "id": 51,
-              "name": "Scuderia Forza #10"
-            },
-            {
-              "id": 52,
-              "name": "Royal Motorsports #13"
-            },
-            {
-              "id": 53,
-              "name": "Royal Motorsports #14"
-            },
-            {
-              "id": 54,
-              "name": "North Racing #15"
-            },
-            {
-              "id": 55,
-              "name": "North Racing #16"
-            },
-            {
-              "id": 56,
-              "name": "Rich Racing #17"
-            },
-            {
-              "id": 57,
-              "name": "Rich Racing #18"
-            },
-            {
-              "id": 58,
-              "name": "Dank Racing #21"
-            },
-            {
-              "id": 59,
-              "name": "Dank Racing #22"
-            }
-          ],
-          "class": "F-Vintage_Gen2"
-        },
-        {
           "id": -546064616,
           "name": "Formula HiTech Gen1 Model1",
           "liveries": [
@@ -5857,37 +6021,6 @@
           "class": "F-Hitech_Gen1"
         },
         {
-          "id": -1740598979,
-          "name": "Formula HiTech Gen1 Model3",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "United Racing #9"
-            },
-            {
-              "id": 51,
-              "name": "United Racing #10"
-            },
-            {
-              "id": 52,
-              "name": "Team Hornsey #17"
-            },
-            {
-              "id": 53,
-              "name": "Team Hornsey #18"
-            },
-            {
-              "id": 54,
-              "name": "Fontel G.P. #22"
-            },
-            {
-              "id": 55,
-              "name": "Fontel G.P. #23"
-            }
-          ],
-          "class": "F-Hitech_Gen1"
-        },
-        {
           "id": 1820184336,
           "name": "Formula HiTech Gen1 Model4",
           "liveries": [
@@ -5922,6 +6055,37 @@
             {
               "id": 57,
               "name": "Bradley Motorsports #27"
+            }
+          ],
+          "class": "F-Hitech_Gen1"
+        },
+        {
+          "id": -1740598979,
+          "name": "Formula HiTech Gen1 Model3",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "United Racing #9"
+            },
+            {
+              "id": 51,
+              "name": "United Racing #10"
+            },
+            {
+              "id": 52,
+              "name": "Team Hornsey #17"
+            },
+            {
+              "id": 53,
+              "name": "Team Hornsey #18"
+            },
+            {
+              "id": 54,
+              "name": "Fontel G.P. #22"
+            },
+            {
+              "id": 55,
+              "name": "Fontel G.P. #23"
             }
           ],
           "class": "F-Hitech_Gen1"
@@ -6042,6 +6206,958 @@
             }
           ],
           "class": "F-Hitech_Gen2"
+        },
+        {
+          "id": -1986131630,
+          "name": "Formula Edge Model1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "EuroTech Racing #11"
+            },
+            {
+              "id": 51,
+              "name": "EuroTech Racing #12"
+            },
+            {
+              "id": 52,
+              "name": "Scuderia Forza #27"
+            },
+            {
+              "id": 53,
+              "name": "Scuderia Forza #28"
+            }
+          ],
+          "class": "FE-G1"
+        },
+        {
+          "id": 1758947754,
+          "name": "Formula Edge Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "United Racing #1"
+            },
+            {
+              "id": 51,
+              "name": "United Racing #2"
+            },
+            {
+              "id": 52,
+              "name": "Surrey Racing #3"
+            },
+            {
+              "id": 53,
+              "name": "Surrey Racing #4"
+            },
+            {
+              "id": 54,
+              "name": "Didcot Racing #5"
+            },
+            {
+              "id": 55,
+              "name": "Didcot Racing #6"
+            },
+            {
+              "id": 56,
+              "name": "McLean G.P. #7"
+            },
+            {
+              "id": 57,
+              "name": "McLean G.P. #8"
+            },
+            {
+              "id": 58,
+              "name": "Paddy G.P. #14"
+            },
+            {
+              "id": 59,
+              "name": "Paddy G.P. #15"
+            },
+            {
+              "id": 60,
+              "name": "Lione G.P. #25"
+            },
+            {
+              "id": 61,
+              "name": "Lione G.P. #26"
+            }
+          ],
+          "class": "FE-G1"
+        },
+        {
+          "id": 1775904576,
+          "name": "Formula Edge Model3",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Bolt-Work G.P. #9"
+            },
+            {
+              "id": 51,
+              "name": "Bolt-Work G.P. #10"
+            },
+            {
+              "id": 52,
+              "name": "Team Hornsey #16"
+            },
+            {
+              "id": 53,
+              "name": "Team Hornsey #17"
+            },
+            {
+              "id": 54,
+              "name": "Fortelli #21"
+            },
+            {
+              "id": 55,
+              "name": "Fortelli #22"
+            },
+            {
+              "id": 56,
+              "name": "Scuderia Faenza Girardi #23"
+            },
+            {
+              "id": 57,
+              "name": "Scuderia Faenza Girardi #24"
+            },
+            {
+              "id": 58,
+              "name": "Zir-Win Motorsport #29"
+            },
+            {
+              "id": 59,
+              "name": "Zir-Win Motorsport #30"
+            }
+          ],
+          "class": "FE-G1"
+        },
+        {
+          "id": 884102371,
+          "name": "Formula V10 Gen1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Scuderia Faenza Girardi #0"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Faenza Girardi #1"
+            },
+            {
+              "id": 52,
+              "name": "Bolt G.P. #2"
+            },
+            {
+              "id": 53,
+              "name": "Bolt G.P. #3"
+            },
+            {
+              "id": 54,
+              "name": "Scuderia Forza #4"
+            },
+            {
+              "id": 55,
+              "name": "Scuderia Forza #5"
+            },
+            {
+              "id": 56,
+              "name": "Lione G.P. #6"
+            },
+            {
+              "id": 57,
+              "name": "Lione G.P. #7"
+            },
+            {
+              "id": 58,
+              "name": "Didcot Racing #8"
+            },
+            {
+              "id": 59,
+              "name": "Didcot Racing #9"
+            },
+            {
+              "id": 60,
+              "name": "Zir-Win Motorsport #10"
+            },
+            {
+              "id": 61,
+              "name": "Zir-Win Motorsport #11"
+            },
+            {
+              "id": 62,
+              "name": "Paddy G.P. #12"
+            },
+            {
+              "id": 63,
+              "name": "Paddy G.P. #14"
+            },
+            {
+              "id": 64,
+              "name": "Surrey Racing #15"
+            },
+            {
+              "id": 65,
+              "name": "Surrey Racing #16"
+            },
+            {
+              "id": 66,
+              "name": "Stedman G.P. #17"
+            },
+            {
+              "id": 67,
+              "name": "Stedman G.P. #18"
+            },
+            {
+              "id": 68,
+              "name": "United Racing #19"
+            },
+            {
+              "id": 69,
+              "name": "United Racing #20"
+            }
+          ],
+          "class": "F-V10_Gen1"
+        },
+        {
+          "id": -1766950841,
+          "name": "McLaren Mercedes MP4/12",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/12 #9"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/12 #10"
+            },
+            {
+              "id": 52,
+              "name": "McLaren MP4/12 Testcar #9"
+            },
+            {
+              "id": 53,
+              "name": "McLaren MP4/12 Testcar #10"
+            }
+          ],
+          "class": "F-V10_Gen1"
+        },
+        {
+          "id": -1260391192,
+          "name": "Formula V8 Gen1 Model1 (M)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLean G.P. #3"
+            },
+            {
+              "id": 51,
+              "name": "McLean G.P. #4"
+            },
+            {
+              "id": 52,
+              "name": "Hoshino #11"
+            },
+            {
+              "id": 53,
+              "name": "Hoshino #12"
+            },
+            {
+              "id": 54,
+              "name": "energyX Racing #14"
+            },
+            {
+              "id": 55,
+              "name": "energyX Racing #15"
+            },
+            {
+              "id": 56,
+              "name": "Deutsch Zir-Win Motorsport #16"
+            },
+            {
+              "id": 57,
+              "name": "Deutsch Zir-Win Motorsport #17"
+            },
+            {
+              "id": 58,
+              "name": "energyX Faenza #20"
+            },
+            {
+              "id": 59,
+              "name": "energyX Faenza #21"
+            }
+          ],
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": -2125823505,
+          "name": "Formula V8 Gen1 Model1 (B)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Scuderia Forza #5"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Forza #6"
+            },
+            {
+              "id": 52,
+              "name": "TECH-J #7"
+            },
+            {
+              "id": 53,
+              "name": "TECH-J #8"
+            },
+            {
+              "id": 54,
+              "name": "Didcot Racing #9"
+            },
+            {
+              "id": 55,
+              "name": "Didcot Racing #10"
+            },
+            {
+              "id": 56,
+              "name": "FMR Racing #18"
+            },
+            {
+              "id": 57,
+              "name": "FMR Racing #19"
+            },
+            {
+              "id": 58,
+              "name": "Team Agiro #22"
+            },
+            {
+              "id": 59,
+              "name": "Team Agiro #23"
+            }
+          ],
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": 1107719042,
+          "name": "Formula V8 Gen2 Model1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Scuderia Forza #1"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Forza #2"
+            },
+            {
+              "id": 52,
+              "name": "Deutsch Zir-Win Motorsport #3"
+            },
+            {
+              "id": 53,
+              "name": "Deutsch Zir-Win Motorsport #4"
+            },
+            {
+              "id": 54,
+              "name": "Didcot Racing #7"
+            },
+            {
+              "id": 55,
+              "name": "Didcot Racing #8"
+            },
+            {
+              "id": 56,
+              "name": "energyX Racing #9"
+            },
+            {
+              "id": 57,
+              "name": "energyX Racing #10"
+            },
+            {
+              "id": 58,
+              "name": "TECH-J #11"
+            },
+            {
+              "id": 59,
+              "name": "TECH-J #12"
+            },
+            {
+              "id": 60,
+              "name": "energyX Faenza #14"
+            },
+            {
+              "id": 61,
+              "name": "energyX Faenza #15"
+            },
+            {
+              "id": 62,
+              "name": "Hoshino #16"
+            },
+            {
+              "id": 63,
+              "name": "Hoshino #17"
+            },
+            {
+              "id": 64,
+              "name": "Team Agiro #18"
+            },
+            {
+              "id": 65,
+              "name": "Team Agiro #19"
+            },
+            {
+              "id": 66,
+              "name": "Cobra Force G.P. #20"
+            },
+            {
+              "id": 67,
+              "name": "Cobra Force G.P. #21"
+            }
+          ],
+          "class": "F-V8_Gen2"
+        },
+        {
+          "id": 523915852,
+          "name": "Formula V10 Gen2 (B)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Paddy G.P. #9"
+            },
+            {
+              "id": 51,
+              "name": "Paddy G.P. #10"
+            },
+            {
+              "id": 52,
+              "name": "Zir-Win Motorsport #18"
+            },
+            {
+              "id": 53,
+              "name": "Zir-Win Motorsport #19"
+            },
+            {
+              "id": 54,
+              "name": "Scuderia Forza #20"
+            },
+            {
+              "id": 55,
+              "name": "Scuderia Forza #21"
+            },
+            {
+              "id": 56,
+              "name": "Bolt G.P. #22"
+            },
+            {
+              "id": 57,
+              "name": "Bolt G.P. #23"
+            },
+            {
+              "id": 58,
+              "name": "TAB Racing #24"
+            },
+            {
+              "id": 59,
+              "name": "TAB Racing #25"
+            }
+          ],
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": -2134341428,
+          "name": "Formula V10 Gen2 (M)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Didcot Racing #1"
+            },
+            {
+              "id": 51,
+              "name": "Didcot Racing #2"
+            },
+            {
+              "id": 52,
+              "name": "Puma Racing #5"
+            },
+            {
+              "id": 53,
+              "name": "Puma Racing #6"
+            },
+            {
+              "id": 54,
+              "name": "Roch G.P. #7"
+            },
+            {
+              "id": 55,
+              "name": "Roch G.P. #8"
+            },
+            {
+              "id": 56,
+              "name": "Scuderia Faenza Girardi #14"
+            },
+            {
+              "id": 57,
+              "name": "Scuderia Faenza Girardi #15"
+            },
+            {
+              "id": 58,
+              "name": "United Racing #26"
+            },
+            {
+              "id": 59,
+              "name": "United Racing #27"
+            }
+          ],
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": -1485318279,
+          "name": "Formula V10 Gen3 Model1 (M)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "TAB Racing #3"
+            },
+            {
+              "id": 51,
+              "name": "TAB Racing #4"
+            },
+            {
+              "id": 52,
+              "name": "Didcot Racing #7"
+            },
+            {
+              "id": 53,
+              "name": "Didcot Racing #8"
+            },
+            {
+              "id": 54,
+              "name": "Zir-Win Motorsport #11"
+            },
+            {
+              "id": 55,
+              "name": "Zir-Win Motorsport #12"
+            },
+            {
+              "id": 56,
+              "name": "energyX Racing #14"
+            },
+            {
+              "id": 57,
+              "name": "energyX Racing #15"
+            },
+            {
+              "id": 58,
+              "name": "TECH-J Racing #16"
+            },
+            {
+              "id": 59,
+              "name": "TECH-J Racing #17"
+            }
+          ],
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": -456617409,
+          "name": "Formula V10 Gen3 Model1 (B)",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Scuderia Forza #1"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Forza #2"
+            },
+            {
+              "id": 52,
+              "name": "Paddy G.P. #18"
+            },
+            {
+              "id": 53,
+              "name": "Paddy G.P. #19"
+            },
+            {
+              "id": 54,
+              "name": "Scuderia Faenza Girardi #20"
+            },
+            {
+              "id": 55,
+              "name": "Scuderia Faenza Girardi #21"
+            }
+          ],
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1948072701,
+          "name": "Formula V8 Gen3",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Zir-Win Motorsport #1"
+            },
+            {
+              "id": 51,
+              "name": "Zir-Win Motorsport #2"
+            },
+            {
+              "id": 52,
+              "name": "Scuderia Forza #3"
+            },
+            {
+              "id": 53,
+              "name": "Scuderia Forza #4"
+            },
+            {
+              "id": 54,
+              "name": "energyX Faenza #5"
+            },
+            {
+              "id": 55,
+              "name": "energyX Faenza #6"
+            },
+            {
+              "id": 56,
+              "name": "Team Hornsey #7"
+            },
+            {
+              "id": 57,
+              "name": "Team Hornsey #8"
+            },
+            {
+              "id": 58,
+              "name": "Didcot Racing #9"
+            },
+            {
+              "id": 59,
+              "name": "Didcot Racing #10"
+            },
+            {
+              "id": 60,
+              "name": "Team Virystone #11"
+            },
+            {
+              "id": 61,
+              "name": "Team Virystone #12"
+            },
+            {
+              "id": 62,
+              "name": "Cobra Force G.P. #14"
+            },
+            {
+              "id": 63,
+              "name": "Cobra Force G.P. #15"
+            },
+            {
+              "id": 64,
+              "name": "McLean G.P. #16"
+            },
+            {
+              "id": 65,
+              "name": "McLean G.P. #17"
+            },
+            {
+              "id": 66,
+              "name": "Starward G.P. #18"
+            },
+            {
+              "id": 67,
+              "name": "Starward G.P. #19"
+            },
+            {
+              "id": 68,
+              "name": "energyX Racing #20"
+            },
+            {
+              "id": 69,
+              "name": "energyX Racing #21"
+            },
+            {
+              "id": 70,
+              "name": "Roch G.P. #22"
+            },
+            {
+              "id": 71,
+              "name": "Roch G.P. #23"
+            },
+            {
+              "id": 72,
+              "name": "Reizoil G.P. #24"
+            },
+            {
+              "id": 73,
+              "name": "Reizoil G.P. #25"
+            }
+          ],
+          "class": "F-Reiza"
+        },
+        {
+          "id": 1971065697,
+          "name": "Formula Ultimate Hybrid Gen1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "energyX Racing #3"
+            },
+            {
+              "id": 51,
+              "name": "energyX Racing #33"
+            },
+            {
+              "id": 52,
+              "name": "Scuderia Forza #5"
+            },
+            {
+              "id": 53,
+              "name": "Scuderia Forza #7"
+            },
+            {
+              "id": 54,
+              "name": "Starward G.P. #6"
+            },
+            {
+              "id": 55,
+              "name": "Starward G.P. #44"
+            },
+            {
+              "id": 56,
+              "name": "DNA-USA #8"
+            },
+            {
+              "id": 57,
+              "name": "DNA-USA #21"
+            },
+            {
+              "id": 58,
+              "name": "Zir-Win Motorsport #9"
+            },
+            {
+              "id": 59,
+              "name": "Zir-Win Motorsport #12"
+            },
+            {
+              "id": 60,
+              "name": "Cobra Foce G.P. #11"
+            },
+            {
+              "id": 61,
+              "name": "Cobra Foce G.P. #27"
+            },
+            {
+              "id": 62,
+              "name": "McLean G.P. #14"
+            },
+            {
+              "id": 63,
+              "name": "McLean G.P. #22"
+            },
+            {
+              "id": 64,
+              "name": "Didcot Racing #19"
+            },
+            {
+              "id": 65,
+              "name": "Didcot Racing #77"
+            },
+            {
+              "id": 66,
+              "name": "Team Virystone #20"
+            },
+            {
+              "id": 67,
+              "name": "Team Virystone #30"
+            },
+            {
+              "id": 68,
+              "name": "energyX Faenza #26"
+            },
+            {
+              "id": 69,
+              "name": "energyX Faenza #55"
+            },
+            {
+              "id": 70,
+              "name": "oX-HORN Racing #31"
+            },
+            {
+              "id": 71,
+              "name": "oX-HORN Racing #94"
+            }
+          ],
+          "class": "F-Ultimate_Gen1"
+        },
+        {
+          "id": -1142039519,
+          "name": "Formula Ultimate Hybrid Gen2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "DNA-US #2"
+            },
+            {
+              "id": 51,
+              "name": "DNA-US #3"
+            },
+            {
+              "id": 52,
+              "name": "energyX Faenza #4"
+            },
+            {
+              "id": 53,
+              "name": "energyX Faenza #7"
+            },
+            {
+              "id": 54,
+              "name": "Team Virystone #5"
+            },
+            {
+              "id": 55,
+              "name": "Team Virystone #8"
+            },
+            {
+              "id": 56,
+              "name": "energyX Racing #6"
+            },
+            {
+              "id": 57,
+              "name": "energyX Racing #32"
+            },
+            {
+              "id": 58,
+              "name": "Scuderia Forza #24"
+            },
+            {
+              "id": 59,
+              "name": "Scuderia Forza #37"
+            },
+            {
+              "id": 60,
+              "name": "Racing Edge #28"
+            },
+            {
+              "id": 61,
+              "name": "Racing Edge #29"
+            },
+            {
+              "id": 62,
+              "name": "Scuderia Milano #42"
+            },
+            {
+              "id": 63,
+              "name": "Scuderia Milano #54"
+            },
+            {
+              "id": 64,
+              "name": "Didcot Racing #53"
+            },
+            {
+              "id": 65,
+              "name": "Didcot Racing #86"
+            },
+            {
+              "id": 66,
+              "name": "Starward G.P. #60"
+            },
+            {
+              "id": 67,
+              "name": "Starward G.P. #62"
+            },
+            {
+              "id": 68,
+              "name": "McLean G.P. #98"
+            },
+            {
+              "id": 69,
+              "name": "McLean G.P. #99"
+            }
+          ],
+          "class": "F-Ultimate"
+        },
+        {
+          "id": 1947909519,
+          "name": "Formula Ultimate Hybrid Gen3",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "energyX Racing #1"
+            },
+            {
+              "id": 51,
+              "name": "energyX Racing #6"
+            },
+            {
+              "id": 52,
+              "name": "Team Virystone #2"
+            },
+            {
+              "id": 53,
+              "name": "Team Virystone #15"
+            },
+            {
+              "id": 54,
+              "name": "Bond G.P. #3"
+            },
+            {
+              "id": 55,
+              "name": "Bond G.P. #5"
+            },
+            {
+              "id": 56,
+              "name": "DNA-US #4"
+            },
+            {
+              "id": 57,
+              "name": "DNA-US #7"
+            },
+            {
+              "id": 58,
+              "name": "Starward G.P. #9"
+            },
+            {
+              "id": 59,
+              "name": "Starward G.P. #18"
+            },
+            {
+              "id": 60,
+              "name": "Zir-Win Motorsport #17"
+            },
+            {
+              "id": 61,
+              "name": "Zir-Win Motorsport #28"
+            },
+            {
+              "id": 62,
+              "name": "McLean G.P. #22"
+            },
+            {
+              "id": 63,
+              "name": "McLean G.P. #32"
+            },
+            {
+              "id": 64,
+              "name": "Didcot Racing #24"
+            },
+            {
+              "id": 65,
+              "name": "Didcot Racing #51"
+            },
+            {
+              "id": 66,
+              "name": "Scuderia Forza #45"
+            },
+            {
+              "id": 67,
+              "name": "Scuderia Forza #72"
+            },
+            {
+              "id": 68,
+              "name": "energyX Faenza #60"
+            },
+            {
+              "id": 69,
+              "name": "energyX Faenza #98"
+            }
+          ],
+          "class": "F-Ultimate_Gen2"
         },
         {
           "id": 1609162502,
@@ -6267,22 +7383,38 @@
         },
         {
           "id": -1201605905,
-          "name": "Brabham BT26A",
+          "name": "Formula Vintage Gen2 Model4",
           "liveries": [
             {
               "id": 50,
-              "name": "Motor Racing Developments Ltd #3"
+              "name": "Bradley Motorsports #3"
             },
             {
               "id": 51,
-              "name": "Motor Racing Developments Ltd #4"
+              "name": "Bradley Motorsports #4"
             },
             {
               "id": 52,
-              "name": "Frankfurt Racing #19"
+              "name": "Bradley Motorsports #19"
             },
             {
               "id": 53,
+              "name": "Bradley Motorsports #20"
+            },
+            {
+              "id": 54,
+              "name": "Motor Racing Developments Ltd #3"
+            },
+            {
+              "id": 55,
+              "name": "Motor Racing Developments Ltd #4"
+            },
+            {
+              "id": 56,
+              "name": "Frankfurt Racing #19"
+            },
+            {
+              "id": 57,
               "name": "Frankfurt Racing #20"
             }
           ],
@@ -6290,45 +7422,77 @@
         },
         {
           "id": 1061494025,
-          "name": "Lotus 49C",
+          "name": "Formula Vintage Gen2 Model3",
           "liveries": [
             {
               "id": 50,
-              "name": "Team Lotus #2"
+              "name": "Team Hornsey #2"
             },
             {
               "id": 51,
-              "name": "Team Lotus #3"
+              "name": "Team Hornsey #3"
             },
             {
               "id": 52,
-              "name": "Team Lotus #15"
+              "name": "Team Hornsey #15"
             },
             {
               "id": 53,
-              "name": "Team Lotus #16"
+              "name": "Team Hornsey #16"
+            },
+            {
+              "id": 54,
+              "name": "Team Lotus 49C #2"
+            },
+            {
+              "id": 55,
+              "name": "Team Lotus 49C #3"
+            },
+            {
+              "id": 56,
+              "name": "Team Lotus 49C #15"
+            },
+            {
+              "id": 57,
+              "name": "Team Lotus 49C #16"
             }
           ],
           "class": "F-Vintage_Gen2"
         },
         {
           "id": 435621847,
-          "name": "Lotus 72E",
+          "name": "Formula Retro Gen1 Model4",
           "liveries": [
             {
               "id": 50,
-              "name": "Team Lotus 72E #1"
+              "name": "Team Hornsey #1"
             },
             {
               "id": 51,
-              "name": "Team Lotus 72E #2"
+              "name": "Team Hornsey #2"
             },
             {
               "id": 52,
-              "name": "Team Lotus 72E #29"
+              "name": "Team Hornsey #29"
             },
             {
               "id": 53,
+              "name": "Team Hornsey #30"
+            },
+            {
+              "id": 54,
+              "name": "Team Lotus 72E #1"
+            },
+            {
+              "id": 55,
+              "name": "Team Lotus 72E #2"
+            },
+            {
+              "id": 56,
+              "name": "Team Lotus 72E #29"
+            },
+            {
+              "id": 57,
               "name": "Team Lotus 72E #30"
             }
           ],
@@ -6336,14 +7500,22 @@
         },
         {
           "id": 1959097924,
-          "name": "Lotus Renault 98T",
+          "name": "Formula Classic Gen1 Model3",
           "liveries": [
             {
               "id": 50,
-              "name": "Team Lotus 98T #11"
+              "name": "Team Hornsey #11"
             },
             {
               "id": 51,
+              "name": "Team Hornsey #12"
+            },
+            {
+              "id": 52,
+              "name": "Team Lotus 98T #11"
+            },
+            {
+              "id": 53,
               "name": "Team Lotus 98T #12"
             }
           ],
@@ -6351,22 +7523,38 @@
         },
         {
           "id": -1025098540,
-          "name": "Brabham BT44",
+          "name": "Formula Retro Gen1 Model3",
           "liveries": [
             {
               "id": 50,
-              "name": "Brabham BT44 #7"
+              "name": "Bradley Motorsports #7"
             },
             {
               "id": 51,
-              "name": "Brabham BT44 #8"
+              "name": "Bradley Motorsports #8"
             },
             {
               "id": 52,
-              "name": "Brabham BT44 #17"
+              "name": "Bradley Motorsports #17"
             },
             {
               "id": 53,
+              "name": "Bradley Motorsports #18"
+            },
+            {
+              "id": 54,
+              "name": "Brabham BT44 #7"
+            },
+            {
+              "id": 55,
+              "name": "Brabham BT44 #8"
+            },
+            {
+              "id": 56,
+              "name": "Brabham BT44 #17"
+            },
+            {
+              "id": 57,
               "name": "Brabham BT44 #18"
             }
           ],
@@ -6374,7 +7562,7 @@
         },
         {
           "id": 1437730287,
-          "name": "Formula Retro V8",
+          "name": "Formula Retro Gen1 Model1",
           "liveries": [
             {
               "id": 50,
@@ -6413,7 +7601,7 @@
         },
         {
           "id": -532210519,
-          "name": "Formula Retro V12",
+          "name": "Formula Retro Gen1 Model2",
           "liveries": [
             {
               "id": 50,
@@ -6467,7 +7655,7 @@
         },
         {
           "id": 369722929,
-          "name": "Formula Retro Gen2",
+          "name": "Formula Retro Gen2 Model1",
           "liveries": [
             {
               "id": 50,
@@ -6522,30 +7710,54 @@
         },
         {
           "id": 1439296671,
-          "name": "Lotus 79",
+          "name": "Formula Retro Gen2 Model2",
           "liveries": [
             {
               "id": 50,
-              "name": "Team Lotus 79 #6"
+              "name": "Team Hornsey #6"
             },
             {
               "id": 51,
-              "name": "Team Lotus 79 #55"
+              "name": "Team Hornsey #55"
             },
             {
               "id": 52,
-              "name": "Team Lotus 79 #1"
+              "name": "Team Hornsey #1"
             },
             {
               "id": 53,
-              "name": "Team Lotus 79 #2"
+              "name": "Team Hornsey #2"
             },
             {
               "id": 54,
-              "name": "Team Lotus 79 #3"
+              "name": "Team Hornsey #3"
             },
             {
               "id": 55,
+              "name": "Team Hornsey #4"
+            },
+            {
+              "id": 56,
+              "name": "Team Lotus 79 #6"
+            },
+            {
+              "id": 57,
+              "name": "Team Lotus 79 #55"
+            },
+            {
+              "id": 58,
+              "name": "Team Lotus 79 #1"
+            },
+            {
+              "id": 59,
+              "name": "Team Lotus 79 #2"
+            },
+            {
+              "id": 60,
+              "name": "Team Lotus 79 #3"
+            },
+            {
+              "id": 61,
               "name": "Team Lotus 79 #4"
             }
           ],
@@ -6553,14 +7765,22 @@
         },
         {
           "id": 476615325,
-          "name": "Brabham Alfa Romeo BT46B",
+          "name": "Formula Retro Gen2 Model3",
           "liveries": [
             {
               "id": 50,
-              "name": "Brabham BT46B #11"
+              "name": "Bradley Motorsports #11"
             },
             {
               "id": 51,
+              "name": "Bradley Motorsports #22"
+            },
+            {
+              "id": 52,
+              "name": "Brabham BT46B #11"
+            },
+            {
+              "id": 53,
               "name": "Brabham BT46B #22"
             }
           ],
@@ -6568,14 +7788,22 @@
         },
         {
           "id": 240609990,
-          "name": "Brabham Cosworth BT49",
+          "name": "Formula Retro Gen2 Model4",
           "liveries": [
             {
               "id": 50,
-              "name": "Brabham BT49 #5"
+              "name": "Bradley Motorsports #5"
             },
             {
               "id": 51,
+              "name": "Bradley Motorsports #66"
+            },
+            {
+              "id": 52,
+              "name": "Brabham BT49 #5"
+            },
+            {
+              "id": 53,
               "name": "Brabham BT49 #66"
             }
           ],
@@ -6583,14 +7811,22 @@
         },
         {
           "id": 280856873,
-          "name": "Brabham BMW BT52",
+          "name": "Formula Retro Gen3 Model2",
           "liveries": [
             {
               "id": 50,
-              "name": "Brabham BT52 #5"
+              "name": "Bradley Motorsports #5"
             },
             {
               "id": 51,
+              "name": "Bradley Motorsports #6"
+            },
+            {
+              "id": 52,
+              "name": "Brabham BT52 #5"
+            },
+            {
+              "id": 53,
               "name": "Brabham BT52 #6"
             }
           ],
@@ -6813,91 +8049,67 @@
             },
             {
               "id": 51,
-              "name": "Rodrigo Prado #5"
+              "name": "Joao Ramalho #1"
             },
             {
               "id": 52,
-              "name": "Andre Crocci #6"
+              "name": "Jackson Brito #3"
             },
             {
               "id": 53,
-              "name": "Guilherme Putnoki #7"
+              "name": "Andre Crocci #6"
             },
             {
               "id": 54,
-              "name": "Waldibio Ferraz #8"
+              "name": "Guilherme Putnoki #7"
             },
             {
               "id": 55,
-              "name": "Leonil Zanoello #9"
-            },
-            {
-              "id": 56,
-              "name": "F. Monteiro #10"
-            },
-            {
-              "id": 57,
-              "name": "Ladir Almada #11"
-            },
-            {
-              "id": 58,
-              "name": "Augusto Aguila #12"
-            },
-            {
-              "id": 59,
               "name": "Jairo Rozenblit #18"
             },
             {
-              "id": 60,
+              "id": 56,
               "name": "Wellington Godoy #23"
             },
             {
-              "id": 61,
+              "id": 57,
               "name": "Vinicius Andrade #30"
             },
             {
-              "id": 62,
+              "id": 58,
               "name": "Marcelo Medici #33"
             },
             {
-              "id": 63,
-              "name": "Edmar Silva #40"
+              "id": 59,
+              "name": "Davi Osachuki #35"
             },
             {
-              "id": 64,
+              "id": 60,
               "name": "Levi Simoes #44"
             },
             {
+              "id": 61,
+              "name": "David D'amico #77"
+            },
+            {
+              "id": 62,
+              "name": "Vinicius Vilela #82"
+            },
+            {
+              "id": 63,
+              "name": "Gabriel Andrade #99"
+            },
+            {
+              "id": 64,
+              "name": "Joao Dante #128"
+            },
+            {
               "id": 65,
-              "name": "Rafael Marques #48"
+              "name": "Ollie Paludo #777"
             },
             {
               "id": 66,
-              "name": "Gabriel Reis #71"
-            },
-            {
-              "id": 67,
-              "name": "Marco Aurelio #76"
-            },
-            {
-              "id": 68,
-              "name": "Vinicius Vilella #82"
-            },
-            {
-              "id": 69,
-              "name": "Davi Oliveira #86"
-            },
-            {
-              "id": 70,
-              "name": "Diogenes Rodrigues #90"
-            },
-            {
-              "id": 71,
-              "name": "Lucas Veloso #96"
-            },
-            {
-              "id": 72,
-              "name": "Claudio Reina #99"
+              "name": "Lucas Veloso #999"
             }
           ],
           "class": "F-Vee_Gen2"
@@ -7224,607 +8436,6 @@
           "class": "F-Inter"
         },
         {
-          "id": 1948072701,
-          "name": "Formula V8 Gen3",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Zir-Win Motorsport #1"
-            },
-            {
-              "id": 51,
-              "name": "Zir-Win Motorsport #2"
-            },
-            {
-              "id": 52,
-              "name": "Scuderia Forza #3"
-            },
-            {
-              "id": 53,
-              "name": "Scuderia Forza #4"
-            },
-            {
-              "id": 54,
-              "name": "energyX Faenza #5"
-            },
-            {
-              "id": 55,
-              "name": "energyX Faenza #6"
-            },
-            {
-              "id": 56,
-              "name": "Team Hornsey #7"
-            },
-            {
-              "id": 57,
-              "name": "Team Hornsey #8"
-            },
-            {
-              "id": 58,
-              "name": "Didcot Racing #9"
-            },
-            {
-              "id": 59,
-              "name": "Didcot Racing #10"
-            },
-            {
-              "id": 60,
-              "name": "Team Virystone #11"
-            },
-            {
-              "id": 61,
-              "name": "Team Virystone #12"
-            },
-            {
-              "id": 62,
-              "name": "Cobra Force G.P. #14"
-            },
-            {
-              "id": 63,
-              "name": "Cobra Force G.P. #15"
-            },
-            {
-              "id": 64,
-              "name": "McLean G.P. #16"
-            },
-            {
-              "id": 65,
-              "name": "McLean G.P. #17"
-            },
-            {
-              "id": 66,
-              "name": "Starward G.P. #18"
-            },
-            {
-              "id": 67,
-              "name": "Starward G.P. #19"
-            },
-            {
-              "id": 68,
-              "name": "energyX Racing #20"
-            },
-            {
-              "id": 69,
-              "name": "energyX Racing #21"
-            },
-            {
-              "id": 70,
-              "name": "Roch G.P. #22"
-            },
-            {
-              "id": 71,
-              "name": "Roch G.P. #23"
-            },
-            {
-              "id": 72,
-              "name": "Reizoil G.P. #24"
-            },
-            {
-              "id": 73,
-              "name": "Reizoil G.P. #25"
-            }
-          ],
-          "class": "F-Reiza"
-        },
-        {
-          "id": -1142039519,
-          "name": "Formula Ultimate Hybrid Gen2",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "DNA-US #2"
-            },
-            {
-              "id": 51,
-              "name": "DNA-US #3"
-            },
-            {
-              "id": 52,
-              "name": "energyX Faenza #4"
-            },
-            {
-              "id": 53,
-              "name": "energyX Faenza #7"
-            },
-            {
-              "id": 54,
-              "name": "Team Virystone #5"
-            },
-            {
-              "id": 55,
-              "name": "Team Virystone #8"
-            },
-            {
-              "id": 56,
-              "name": "energyX Racing #6"
-            },
-            {
-              "id": 57,
-              "name": "energyX Racing #32"
-            },
-            {
-              "id": 58,
-              "name": "Scuderia Forza #24"
-            },
-            {
-              "id": 59,
-              "name": "Scuderia Forza #37"
-            },
-            {
-              "id": 60,
-              "name": "Racing Edge #28"
-            },
-            {
-              "id": 61,
-              "name": "Racing Edge #29"
-            },
-            {
-              "id": 62,
-              "name": "Scuderia Milano #42"
-            },
-            {
-              "id": 63,
-              "name": "Scuderia Milano #54"
-            },
-            {
-              "id": 64,
-              "name": "Didcot Racing #53"
-            },
-            {
-              "id": 65,
-              "name": "Didcot Racing #86"
-            },
-            {
-              "id": 66,
-              "name": "Starward G.P. #60"
-            },
-            {
-              "id": 67,
-              "name": "Starward G.P. #62"
-            },
-            {
-              "id": 68,
-              "name": "McLean G.P. #98"
-            },
-            {
-              "id": 69,
-              "name": "McLean G.P. #99"
-            }
-          ],
-          "class": "F-Ultimate"
-        },
-        {
-          "id": 1947909519,
-          "name": "Formula Ultimate Hybrid Gen3",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "energyX Racing #1"
-            },
-            {
-              "id": 51,
-              "name": "energyX Racing #6"
-            },
-            {
-              "id": 52,
-              "name": "Team Virystone #2"
-            },
-            {
-              "id": 53,
-              "name": "Team Virystone #15"
-            },
-            {
-              "id": 54,
-              "name": "Bond G.P. #3"
-            },
-            {
-              "id": 55,
-              "name": "Bond G.P. #5"
-            },
-            {
-              "id": 56,
-              "name": "DNA-US #4"
-            },
-            {
-              "id": 57,
-              "name": "DNA-US #7"
-            },
-            {
-              "id": 58,
-              "name": "Starward G.P. #9"
-            },
-            {
-              "id": 59,
-              "name": "Starward G.P. #18"
-            },
-            {
-              "id": 60,
-              "name": "Zir-Win Motorsport #17"
-            },
-            {
-              "id": 61,
-              "name": "Zir-Win Motorsport #28"
-            },
-            {
-              "id": 62,
-              "name": "McLean G.P. #22"
-            },
-            {
-              "id": 63,
-              "name": "McLean G.P. #32"
-            },
-            {
-              "id": 64,
-              "name": "Didcot Racing #24"
-            },
-            {
-              "id": 65,
-              "name": "Didcot Racing #51"
-            },
-            {
-              "id": 66,
-              "name": "Scuderia Forza #45"
-            },
-            {
-              "id": 67,
-              "name": "Scuderia Forza #72"
-            },
-            {
-              "id": 68,
-              "name": "energyX Faenza #60"
-            },
-            {
-              "id": 69,
-              "name": "energyX Faenza #98"
-            }
-          ],
-          "class": "F-Ultimate_Gen2"
-        },
-        {
-          "id": 523915852,
-          "name": "Formula V10 Gen2",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Didcot Racing #1"
-            },
-            {
-              "id": 51,
-              "name": "Didcot Racing #2"
-            },
-            {
-              "id": 52,
-              "name": "Bolt G.P. #3"
-            },
-            {
-              "id": 53,
-              "name": "Bolt G.P. #4"
-            },
-            {
-              "id": 54,
-              "name": "Puma Racing #5"
-            },
-            {
-              "id": 55,
-              "name": "Puma Racing #6"
-            },
-            {
-              "id": 56,
-              "name": "Roch G.P. #7"
-            },
-            {
-              "id": 57,
-              "name": "Roch G.P. #8"
-            },
-            {
-              "id": 58,
-              "name": "Paddy G.P. #9"
-            },
-            {
-              "id": 59,
-              "name": "Paddy G.P. #10"
-            },
-            {
-              "id": 60,
-              "name": "Strike G.P. #12"
-            },
-            {
-              "id": 61,
-              "name": "Scuderia Faenza Girardi #14"
-            },
-            {
-              "id": 62,
-              "name": "Scuderia Faenza Girardi #15"
-            },
-            {
-              "id": 63,
-              "name": "Zir-Win Motorsport #18"
-            },
-            {
-              "id": 64,
-              "name": "Zir-Win Motorsport #19"
-            },
-            {
-              "id": 65,
-              "name": "Scuderia Forza #20"
-            },
-            {
-              "id": 66,
-              "name": "Scuderia Forza #21"
-            },
-            {
-              "id": 67,
-              "name": "McLean G.P. #22"
-            },
-            {
-              "id": 68,
-              "name": "McLean G.P. #23"
-            },
-            {
-              "id": 69,
-              "name": "Full Force Racing #43"
-            },
-            {
-              "id": 70,
-              "name": "TAB Racing #24"
-            },
-            {
-              "id": 71,
-              "name": "TAB Racing #25"
-            },
-            {
-              "id": 72,
-              "name": "United Racing #26"
-            },
-            {
-              "id": 73,
-              "name": "United Racing #27"
-            }
-          ],
-          "class": "F-V10_Gen2"
-        },
-        {
-          "id": 884102371,
-          "name": "Formula V10 Gen1",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Scuderia Faenza Girardi #0"
-            },
-            {
-              "id": 51,
-              "name": "Scuderia Faenza Girardi #1"
-            },
-            {
-              "id": 52,
-              "name": "Bolt G.P. #2"
-            },
-            {
-              "id": 53,
-              "name": "Bolt G.P. #3"
-            },
-            {
-              "id": 54,
-              "name": "Scuderia Forza #4"
-            },
-            {
-              "id": 55,
-              "name": "Scuderia Forza #5"
-            },
-            {
-              "id": 56,
-              "name": "Lione G.P. #6"
-            },
-            {
-              "id": 57,
-              "name": "Lione G.P. #7"
-            },
-            {
-              "id": 58,
-              "name": "Didcot Racing #8"
-            },
-            {
-              "id": 59,
-              "name": "Didcot Racing #9"
-            },
-            {
-              "id": 60,
-              "name": "Zir-Win Motorsport #10"
-            },
-            {
-              "id": 61,
-              "name": "Zir-Win Motorsport #11"
-            },
-            {
-              "id": 62,
-              "name": "Paddy G.P. #12"
-            },
-            {
-              "id": 63,
-              "name": "Paddy G.P. #14"
-            },
-            {
-              "id": 64,
-              "name": "Surrey Racing #15"
-            },
-            {
-              "id": 65,
-              "name": "Surrey Racing #16"
-            },
-            {
-              "id": 66,
-              "name": "Stedman G.P. #17"
-            },
-            {
-              "id": 67,
-              "name": "Stedman G.P. #18"
-            },
-            {
-              "id": 68,
-              "name": "United Racing #19"
-            },
-            {
-              "id": 69,
-              "name": "United Racing #20"
-            }
-          ],
-          "class": "F-V10_Gen1"
-        },
-        {
-          "id": -1766950841,
-          "name": "McLaren Mercedes MP4/12",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "McLaren MP4/12 #9"
-            },
-            {
-              "id": 51,
-              "name": "McLaren MP4/12 #10"
-            },
-            {
-              "id": 52,
-              "name": "McLaren MP4/12 Testcar #9"
-            },
-            {
-              "id": 53,
-              "name": "McLaren MP4/12 Testcar #10"
-            }
-          ],
-          "class": "F-V10_Gen1"
-        },
-        {
-          "id": -2053858829,
-          "name": "Formula V12",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Scuderia Forza #7"
-            },
-            {
-              "id": 51,
-              "name": "Scuderia Forza #8"
-            },
-            {
-              "id": 52,
-              "name": "McLean G.P. #1"
-            },
-            {
-              "id": 53,
-              "name": "McLean G.P. #2"
-            },
-            {
-              "id": 54,
-              "name": "Lione G.P. #3"
-            },
-            {
-              "id": 55,
-              "name": "Lione G.P. #4"
-            },
-            {
-              "id": 56,
-              "name": "EuroTech Racing #5 - Community Skin"
-            },
-            {
-              "id": 57,
-              "name": "EuroTech Racing #6 - Community Skin"
-            },
-            {
-              "id": 58,
-              "name": "Full Force Racing #10 - Community Skin"
-            },
-            {
-              "id": 59,
-              "name": "Full Force Racing #11 - Community Skin"
-            },
-            {
-              "id": 60,
-              "name": "Fortelli #12"
-            },
-            {
-              "id": 61,
-              "name": "Fortelli #13"
-            },
-            {
-              "id": 62,
-              "name": "Strike G.P. #14"
-            },
-            {
-              "id": 63,
-              "name": "Strike G.P. #15"
-            },
-            {
-              "id": 64,
-              "name": "Surrey Racing #16"
-            },
-            {
-              "id": 65,
-              "name": "Surrey Racing #17"
-            },
-            {
-              "id": 66,
-              "name": "Didcot Racing #18 - Community Skin"
-            },
-            {
-              "id": 67,
-              "name": "Didcot Racing #19 - Community Skin"
-            },
-            {
-              "id": 68,
-              "name": "United Racing #22 - Community Skin"
-            },
-            {
-              "id": 69,
-              "name": "United Racing #23 - Community Skin"
-            },
-            {
-              "id": 70,
-              "name": "Paddy G.P. #25"
-            },
-            {
-              "id": 71,
-              "name": "Paddy G.P. #26"
-            },
-            {
-              "id": 72,
-              "name": "Scuderia Faenza Girardi #29"
-            },
-            {
-              "id": 73,
-              "name": "Scuderia Faenza Girardi #30"
-            },
-            {
-              "id": 74,
-              "name": "Zir-Win Motorsport #66 - Community Skin"
-            },
-            {
-              "id": 75,
-              "name": "Zir-Win Motorsport #69 - Community Skin"
-            }
-          ],
-          "class": "F-V12"
-        },
-        {
           "id": -487937394,
           "name": "Iveco Stralis",
           "liveries": [
@@ -7922,6 +8533,29 @@
             }
           ],
           "class": "CopaTruck"
+        },
+        {
+          "id": -1807987305,
+          "name": "Gillet Vertigo Streiff",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Gillet Vertigo Streiff #100"
+            },
+            {
+              "id": 51,
+              "name": "Gillet Vertigo Streiff #101"
+            },
+            {
+              "id": 52,
+              "name": "Gillet Vertigo Streiff #102"
+            },
+            {
+              "id": 53,
+              "name": "Gillet Vertigo Streiff #103"
+            }
+          ],
+          "class": "GTR_04"
         },
         {
           "id": 310900789,
@@ -8511,6 +9145,37 @@
             }
           ],
           "class": "LES_2025"
+        },
+        {
+          "id": -1064971214,
+          "name": "Lister Storm GTM",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Lister Storm GTM #14"
+            },
+            {
+              "id": 51,
+              "name": "Lister Storm GTM #16"
+            },
+            {
+              "id": 52,
+              "name": "Lister Storm GTM #18"
+            },
+            {
+              "id": 53,
+              "name": "Lister Storm GTM #19"
+            },
+            {
+              "id": 54,
+              "name": "Lister Storm GTM #20"
+            },
+            {
+              "id": 55,
+              "name": "Lister Storm GTM #21"
+            }
+          ],
+          "class": "GT1_05"
         },
         {
           "id": -215037480,
@@ -9771,56 +10436,163 @@
           "class": "GT4"
         },
         {
+          "id": -896466442,
+          "name": "Maserati GranSport Trofeo",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Maserati GranSport Trofeo #00"
+            },
+            {
+              "id": 51,
+              "name": "Maserati GranSport Trofeo #1"
+            },
+            {
+              "id": 52,
+              "name": "Maserati GranSport Trofeo #7"
+            },
+            {
+              "id": 53,
+              "name": "Maserati GranSport Trofeo #14"
+            },
+            {
+              "id": 54,
+              "name": "Maserati GranSport Trofeo #20"
+            },
+            {
+              "id": 55,
+              "name": "Maserati GranSport Trofeo #23"
+            },
+            {
+              "id": 56,
+              "name": "Maserati GranSport Trofeo #27"
+            },
+            {
+              "id": 57,
+              "name": "Maserati GranSport Trofeo #32"
+            },
+            {
+              "id": 58,
+              "name": "Maserati GranSport Trofeo #37"
+            },
+            {
+              "id": 59,
+              "name": "Maserati GranSport Trofeo #40"
+            },
+            {
+              "id": 60,
+              "name": "Maserati GranSport Trofeo #42"
+            },
+            {
+              "id": 61,
+              "name": "Maserati GranSport Trofeo #48"
+            },
+            {
+              "id": 62,
+              "name": "Maserati GranSport Trofeo #50"
+            },
+            {
+              "id": 63,
+              "name": "Maserati GranSport Trofeo #51"
+            },
+            {
+              "id": 64,
+              "name": "Maserati GranSport Trofeo #55"
+            },
+            {
+              "id": 65,
+              "name": "Maserati GranSport Trofeo #63"
+            },
+            {
+              "id": 66,
+              "name": "Maserati GranSport Trofeo #72"
+            },
+            {
+              "id": 67,
+              "name": "Maserati GranSport Trofeo #74"
+            },
+            {
+              "id": 68,
+              "name": "Maserati GranSport Trofeo #80"
+            },
+            {
+              "id": 69,
+              "name": "Maserati GranSport Trofeo #99"
+            }
+          ],
+          "class": "Trofeo_2005"
+        },
+        {
           "id": 1025465700,
           "name": "Maserati GT2 Stradale",
           "liveries": [
             {
               "id": 50,
-              "name": "Blu Infinito"
-            },
-            {
-              "id": 51,
-              "name": "Giallo Genio"
-            },
-            {
-              "id": 52,
               "name": "Nero Essenza"
             },
             {
+              "id": 51,
+              "name": "Grigio Incognito"
+            },
+            {
+              "id": 52,
+              "name": "Night Interaction"
+            },
+            {
               "id": 53,
-              "name": "Bianco Audace"
+              "name": "Devil Orange"
             },
             {
               "id": 54,
-              "name": "Digital Aurora"
+              "name": "Grigio Mistero"
             },
             {
               "id": 55,
-              "name": "Power Nude Texturized"
+              "name": "Rosso Vincente"
             },
             {
               "id": 56,
-              "name": "Nero Cometa"
+              "name": "Giallo Genio"
             },
             {
               "id": 57,
-              "name": "Digital Mint"
+              "name": "Blu Infinito"
             },
             {
               "id": 58,
-              "name": "Grigio Lamiera"
+              "name": "Bianco Audace Matte"
             },
             {
               "id": 59,
-              "name": "Azzurro Astro"
+              "name": "Blu Corse"
             },
             {
               "id": 60,
-              "name": "Military Teal"
+              "name": "Grigio Lamiera Matte"
             },
             {
               "id": 61,
-              "name": "Blu Corse"
+              "name": "Azzurro Astro Matte"
+            },
+            {
+              "id": 62,
+              "name": "Verde Terra"
+            },
+            {
+              "id": 63,
+              "name": "Digital Mint Matte"
+            },
+            {
+              "id": 64,
+              "name": "Digital Aurora"
+            },
+            {
+              "id": 65,
+              "name": "Power Nude Texturized"
+            },
+            {
+              "id": 66,
+              "name": "Nero Cometa"
             }
           ],
           "class": "Supercars"
@@ -9857,6 +10629,37 @@
           "class": "GT1_05"
         },
         {
+          "id": 760386338,
+          "name": "Milano GT55",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Milano GT55 #4"
+            },
+            {
+              "id": 51,
+              "name": "Milano GT55 #6"
+            },
+            {
+              "id": 52,
+              "name": "Milano GT55 #11"
+            },
+            {
+              "id": 53,
+              "name": "Milano GT55 #13"
+            },
+            {
+              "id": 54,
+              "name": "Milano GT55 #15"
+            },
+            {
+              "id": 55,
+              "name": "Milano GT55 #55"
+            }
+          ],
+          "class": "GT1_05"
+        },
+        {
           "id": -1941368649,
           "name": "Milano GT36",
           "liveries": [
@@ -9882,31 +10685,15 @@
             },
             {
               "id": 55,
-              "name": "Milano GT36 #34"
-            },
-            {
-              "id": 56,
-              "name": "Milano GT36 #42"
-            },
-            {
-              "id": 57,
               "name": "Milano GT36 #43"
             },
             {
-              "id": 58,
+              "id": 56,
               "name": "Milano GT36 #51"
             },
             {
-              "id": 59,
-              "name": "Milano GT36 #59"
-            },
-            {
-              "id": 60,
+              "id": 57,
               "name": "Milano GT36 #64"
-            },
-            {
-              "id": 61,
-              "name": "Milano GT36 #00"
             }
           ],
           "class": "GT2_05"
@@ -10353,7 +11140,7 @@
           "liveries": [
             {
               "id": 50,
-              "name": "My Racing Team #12"
+              "name": "McLaren F1 GTR #01"
             },
             {
               "id": 51,
@@ -10575,6 +11362,68 @@
           "class": "LMP2_Gen1"
         },
         {
+          "id": 2134184300,
+          "name": "Panoz Esperante GTLM",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Panoz Esperante GTLM #21"
+            },
+            {
+              "id": 51,
+              "name": "Panoz Esperante GTLM #22"
+            },
+            {
+              "id": 52,
+              "name": "Panoz Esperante GTLM #78"
+            },
+            {
+              "id": 53,
+              "name": "Panoz Esperante GTLM #81"
+            }
+          ],
+          "class": "GT2_05"
+        },
+        {
+          "id": -871253931,
+          "name": "Panoz Esperante GTR-1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Panoz Esperante GTR-1 #18"
+            },
+            {
+              "id": 51,
+              "name": "Panoz Esperante GTR-1 #19"
+            },
+            {
+              "id": 52,
+              "name": "Panoz Esperante GTR-1 #20"
+            },
+            {
+              "id": 53,
+              "name": "Panoz Esperante GTR-1 #21"
+            },
+            {
+              "id": 54,
+              "name": "Panoz Esperante GTR-1 #22"
+            },
+            {
+              "id": 55,
+              "name": "Panoz Esperante GTR-1 #23"
+            },
+            {
+              "id": 56,
+              "name": "Panoz Esperante GTR-1 #24"
+            },
+            {
+              "id": 57,
+              "name": "Panoz Esperante GTR-1 #42"
+            }
+          ],
+          "class": "GT1"
+        },
+        {
           "id": -343023508,
           "name": "Nissan R390 GT1",
           "liveries": [
@@ -10753,6 +11602,60 @@
             }
           ],
           "class": "Group C"
+        },
+        {
+          "id": 109500005,
+          "name": "Saleen S7-R GT1",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Saleen S7-R GT1 #90"
+            },
+            {
+              "id": 51,
+              "name": "Saleen S7-R GT1 #91"
+            },
+            {
+              "id": 52,
+              "name": "Saleen S7-R GT1 #92"
+            },
+            {
+              "id": 53,
+              "name": "Saleen S7-R GT1 #93"
+            },
+            {
+              "id": 54,
+              "name": "Saleen S7-R GT1 #94"
+            },
+            {
+              "id": 55,
+              "name": "Saleen S7-R GT1 #95"
+            }
+          ],
+          "class": "GT1_05"
+        },
+        {
+          "id": -1609635929,
+          "name": "Spyker C8 Spyder GT2-R",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Spyker C8 Spyder GT2-R #86"
+            },
+            {
+              "id": 51,
+              "name": "Spyker C8 Spyder GT2-R #87"
+            },
+            {
+              "id": 52,
+              "name": "Spyker C8 Spyder GT2-R #88"
+            },
+            {
+              "id": 53,
+              "name": "Spyker C8 Spyder GT2-R #89"
+            }
+          ],
+          "class": "GT2_05"
         },
         {
           "id": 1630268373,
@@ -11819,6 +12722,75 @@
             }
           ],
           "class": "Montana"
+        },
+        {
+          "id": -1611902643,
+          "name": "Formula V10 Gen3 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Team Virystone #5"
+            },
+            {
+              "id": 51,
+              "name": "Team Virystone #6"
+            },
+            {
+              "id": 52,
+              "name": "Renault R25 #5"
+            },
+            {
+              "id": 53,
+              "name": "Renault R25 #6"
+            }
+          ],
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": -1938396064,
+          "name": "Formula V8 Gen1 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Team Virystone #1"
+            },
+            {
+              "id": 51,
+              "name": "Team Virystone #2"
+            },
+            {
+              "id": 52,
+              "name": "Renault R26 #1"
+            },
+            {
+              "id": 53,
+              "name": "Renault R26 #2"
+            }
+          ],
+          "class": "F-V8_Gen1"
+        },
+        {
+          "id": -403158996,
+          "name": "Formula V8 Gen2 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Team Virystone #5"
+            },
+            {
+              "id": 51,
+              "name": "Team Virystone #6"
+            },
+            {
+              "id": 52,
+              "name": "Renault R28 #5"
+            },
+            {
+              "id": 53,
+              "name": "Renault R28 #6"
+            }
+          ],
+          "class": "F-V8_Gen2"
         },
         {
           "id": -1404228714,
@@ -15215,6 +16187,29 @@
           "class": "ARC_Cam"
         },
         {
+          "id": 1475475090,
+          "name": "TVR Tuscan T400R GT2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "TVR Tuscan T400R GT2 #5"
+            },
+            {
+              "id": 51,
+              "name": "TVR Tuscan T400R GT2 #6"
+            },
+            {
+              "id": 52,
+              "name": "TVR Tuscan T400R GT2 #7"
+            },
+            {
+              "id": 53,
+              "name": "TVR Tuscan T400R GT2 #8"
+            }
+          ],
+          "class": "GT2_05"
+        },
+        {
           "id": -1170240161,
           "name": "Volkswagen Polo",
           "liveries": [
@@ -15339,6 +16334,71 @@
           "class": "TSICup"
         },
         {
+          "id": -845636149,
+          "name": "Lola B2K00 Ford-Cosworth",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Lola B2K00 Ford-Cosworth #6"
+            },
+            {
+              "id": 51,
+              "name": "Lola B2K00 Ford-Cosworth #11"
+            },
+            {
+              "id": 52,
+              "name": "Lola B2K00 Ford-Cosworth #29"
+            },
+            {
+              "id": 53,
+              "name": "Lola B2K00 Ford-Cosworth #30"
+            },
+            {
+              "id": 54,
+              "name": "Lola B2K00 Ford-Cosworth #91"
+            }
+          ],
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": 1305671580,
+          "name": "Lola B2K00 Mercedes-Benz",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Lola B2K00 Mercedes-Benz #12"
+            },
+            {
+              "id": 51,
+              "name": "Lola B2K00 Mercedes-Benz #13"
+            },
+            {
+              "id": 52,
+              "name": "Lola B2K00 Mercedes-Benz #31"
+            },
+            {
+              "id": 53,
+              "name": "Lola B2K00 Mercedes-Benz #32"
+            }
+          ],
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": -1883533152,
+          "name": "Lola B2K00 Toyota",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Lola B2K00 Toyota #1"
+            },
+            {
+              "id": 51,
+              "name": "Lola B2K00 Toyota #9"
+            }
+          ],
+          "class": "F-USA_Gen3"
+        },
+        {
           "id": -1477576480,
           "name": "Lola T95/00 Ford-Cosworth",
           "liveries": [
@@ -15420,66 +16480,109 @@
           "class": "F-USA_Gen2"
         },
         {
-          "id": -845636149,
-          "name": "Lola B2K00 Ford-Cosworth",
+          "id": 990042821,
+          "name": "Reynard 2Ki Ford-Cosworth",
           "liveries": [
             {
               "id": 50,
-              "name": "Lola B2K00 Ford-Cosworth #6"
+              "name": "Reynard 2Ki Ford-Cosworth #40"
             },
             {
               "id": 51,
-              "name": "Lola B2K00 Ford-Cosworth #11"
+              "name": "Reynard 2Ki Ford-Cosworth #41"
             },
             {
               "id": 52,
-              "name": "Lola B2K00 Ford-Cosworth #29"
+              "name": "Reynard 2Ki Ford-Cosworth #7"
             },
             {
               "id": 53,
-              "name": "Lola B2K00 Ford-Cosworth #30"
+              "name": "Reynard 2Ki Ford-Cosworth #8"
             },
             {
               "id": 54,
-              "name": "Lola B2K00 Ford-Cosworth #91"
+              "name": "Reynard 2Ki Ford-Cosworth #22"
+            },
+            {
+              "id": 55,
+              "name": "Reynard 2Ki Ford-Cosworth #77"
             }
           ],
           "class": "F-USA_Gen3"
         },
         {
-          "id": 1305671580,
-          "name": "Lola B2K00 Mercedes-Benz",
+          "id": 1530597907,
+          "name": "Reynard 2Ki Honda",
           "liveries": [
             {
               "id": 50,
-              "name": "Lola B2K00 Mercedes-Benz #12"
+              "name": "Reynard 2Ki Honda #2"
             },
             {
               "id": 51,
-              "name": "Lola B2K00 Mercedes-Benz #13"
+              "name": "Reynard 2Ki Honda #3"
             },
             {
               "id": 52,
-              "name": "Lola B2K00 Mercedes-Benz #31"
+              "name": "Reynard 2Ki Honda #4"
             },
             {
               "id": 53,
-              "name": "Lola B2K00 Mercedes-Benz #32"
+              "name": "Reynard 2Ki Honda #26"
+            },
+            {
+              "id": 54,
+              "name": "Reynard 2Ki Honda #27"
             }
           ],
           "class": "F-USA_Gen3"
         },
         {
-          "id": -1883533152,
-          "name": "Lola B2K00 Toyota",
+          "id": 290327508,
+          "name": "Reynard 2Ki Mercedes-Benz",
           "liveries": [
             {
               "id": 50,
-              "name": "Lola B2K00 Toyota #1"
+              "name": "Reynard 2Ki Mercedes-Benz #18"
             },
             {
               "id": 51,
-              "name": "Lola B2K00 Toyota #9"
+              "name": "Reynard 2Ki Mercedes-Benz #19"
+            },
+            {
+              "id": 52,
+              "name": "Reynard 2Ki Mercedes-Benz #20"
+            },
+            {
+              "id": 53,
+              "name": "Reynard 2Ki Mercedes-Benz #21"
+            },
+            {
+              "id": 54,
+              "name": "Reynard 2Ki Mercedes-Benz #98"
+            },
+            {
+              "id": 55,
+              "name": "Reynard 2Ki Mercedes-Benz #99"
+            }
+          ],
+          "class": "F-USA_Gen3"
+        },
+        {
+          "id": -564338836,
+          "name": "Reynard 2Ki Toyota",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Reynard 2Ki Toyota #17"
+            },
+            {
+              "id": 51,
+              "name": "Reynard 2Ki Toyota #95"
+            },
+            {
+              "id": 52,
+              "name": "Reynard 2Ki Toyota #96"
             }
           ],
           "class": "F-USA_Gen3"
@@ -15668,114 +16771,6 @@
             }
           ],
           "class": "F-USA_Gen2"
-        },
-        {
-          "id": 990042821,
-          "name": "Reynard 2Ki Ford-Cosworth",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Reynard 2Ki Ford-Cosworth #40"
-            },
-            {
-              "id": 51,
-              "name": "Reynard 2Ki Ford-Cosworth #41"
-            },
-            {
-              "id": 52,
-              "name": "Reynard 2Ki Ford-Cosworth #7"
-            },
-            {
-              "id": 53,
-              "name": "Reynard 2Ki Ford-Cosworth #8"
-            },
-            {
-              "id": 54,
-              "name": "Reynard 2Ki Ford-Cosworth #22"
-            },
-            {
-              "id": 55,
-              "name": "Reynard 2Ki Ford-Cosworth #77"
-            }
-          ],
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": 1530597907,
-          "name": "Reynard 2Ki Honda",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Reynard 2Ki Honda #2"
-            },
-            {
-              "id": 51,
-              "name": "Reynard 2Ki Honda #3"
-            },
-            {
-              "id": 52,
-              "name": "Reynard 2Ki Honda #4"
-            },
-            {
-              "id": 53,
-              "name": "Reynard 2Ki Honda #26"
-            },
-            {
-              "id": 54,
-              "name": "Reynard 2Ki Honda #27"
-            }
-          ],
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": 290327508,
-          "name": "Reynard 2Ki Mercedes-Benz",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Reynard 2Ki Mercedes-Benz #18"
-            },
-            {
-              "id": 51,
-              "name": "Reynard 2Ki Mercedes-Benz #19"
-            },
-            {
-              "id": 52,
-              "name": "Reynard 2Ki Mercedes-Benz #20"
-            },
-            {
-              "id": 53,
-              "name": "Reynard 2Ki Mercedes-Benz #21"
-            },
-            {
-              "id": 54,
-              "name": "Reynard 2Ki Mercedes-Benz #98"
-            },
-            {
-              "id": 55,
-              "name": "Reynard 2Ki Mercedes-Benz #99"
-            }
-          ],
-          "class": "F-USA_Gen3"
-        },
-        {
-          "id": -564338836,
-          "name": "Reynard 2Ki Toyota",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Reynard 2Ki Toyota #17"
-            },
-            {
-              "id": 51,
-              "name": "Reynard 2Ki Toyota #95"
-            },
-            {
-              "id": 52,
-              "name": "Reynard 2Ki Toyota #96"
-            }
-          ],
-          "class": "F-USA_Gen3"
         },
         {
           "id": 943684424,
@@ -16118,6 +17113,22 @@
           "default_day": 29,
           "default_month": 9,
           "default_year": 1991
+        },
+        {
+          "id": -123933393,
+          "name": "Barcelona_GP_1999",
+          "gridsize": 32,
+          "default_day": 30,
+          "default_month": 5,
+          "default_year": 1999
+        },
+        {
+          "id": -807437289,
+          "name": "Barcelona_GP_2001",
+          "gridsize": 32,
+          "default_day": 29,
+          "default_month": 4,
+          "default_year": 2001
         },
         {
           "id": 788137081,
@@ -16608,6 +17619,14 @@
           "default_year": 1977
         },
         {
+          "id": -1299546486,
+          "name": "Hungaroring_GP_2025",
+          "gridsize": 32,
+          "default_day": 3,
+          "default_month": 8,
+          "default_year": 2025
+        },
+        {
           "id": 2111076703,
           "name": "Ibarra2",
           "gridsize": 30,
@@ -16634,7 +17653,7 @@
         {
           "id": 1003427592,
           "name": "Imola_GP_1972",
-          "gridsize": 26,
+          "gridsize": 32,
           "default_day": 1,
           "default_month": 5,
           "default_year": 1972
@@ -16653,6 +17672,30 @@
           "gridsize": 26,
           "default_day": 15,
           "default_month": 4,
+          "default_year": 2001
+        },
+        {
+          "id": 533874158,
+          "name": "Imola_GP_2005",
+          "gridsize": 26,
+          "default_day": 24,
+          "default_month": 4,
+          "default_year": 2005
+        },
+        {
+          "id": 613230187,
+          "name": "Indianapolis_2001_Oval",
+          "gridsize": 32,
+          "default_day": 27,
+          "default_month": 5,
+          "default_year": 2001
+        },
+        {
+          "id": 1326349095,
+          "name": "Indianapolis_2001_RC",
+          "gridsize": 32,
+          "default_day": 30,
+          "default_month": 9,
           "default_year": 2001
         },
         {
@@ -16984,6 +18027,14 @@
           "default_year": 1991
         },
         {
+          "id": 421674434,
+          "name": "Monza_2005",
+          "gridsize": 32,
+          "default_day": 4,
+          "default_month": 9,
+          "default_year": 2005
+        },
+        {
           "id": -1956398437,
           "name": "Monza_1971_Junior",
           "gridsize": 26,
@@ -17170,7 +18221,7 @@
         {
           "id": -498735748,
           "name": "OultonPark_International",
-          "gridsize": 28,
+          "gridsize": 32,
           "default_day": 11,
           "default_month": 7,
           "default_year": 2020
@@ -17178,7 +18229,7 @@
         {
           "id": -914088887,
           "name": "OultonPark_Classic",
-          "gridsize": 28,
+          "gridsize": 32,
           "default_day": 11,
           "default_month": 7,
           "default_year": 2020
@@ -17186,7 +18237,7 @@
         {
           "id": -92069206,
           "name": "OultonPark_Fosters",
-          "gridsize": 28,
+          "gridsize": 32,
           "default_day": 11,
           "default_month": 7,
           "default_year": 2020
@@ -17194,7 +18245,7 @@
         {
           "id": 1820168870,
           "name": "OultonPark_Island",
-          "gridsize": 28,
+          "gridsize": 32,
           "default_day": 11,
           "default_month": 7,
           "default_year": 2020
@@ -17550,6 +18601,14 @@
           "default_day": 22,
           "default_month": 4,
           "default_year": 1974
+        },
+        {
+          "id": -407158417,
+          "name": "Spielberg_2001",
+          "gridsize": 32,
+          "default_day": 5,
+          "default_month": 7,
+          "default_year": 2001
         },
         {
           "id": 735562025,
@@ -18048,19 +19107,6 @@
         }
       ]
     },
-    "enums/pit_control": {
-      "description": "Enum describing pit control modes",
-      "list": [
-        {
-          "value": 0,
-          "name": "Auto"
-        },
-        {
-          "value": 1,
-          "name": "Manual"
-        }
-      ]
-    },
     "enums/allowed_view": {
       "description": "Enum describing all allowed view settings",
       "list": [
@@ -18161,6 +19207,23 @@
         {
           "value": 4,
           "name": "Random"
+        }
+      ]
+    },
+    "enums/privatesession": {
+      "description": "Enum describing private session settings",
+      "list": [
+        {
+          "value": 0,
+          "name": "Off"
+        },
+        {
+          "value": 1,
+          "name": "Solo"
+        },
+        {
+          "value": 2,
+          "name": "SameClass"
         }
       ]
     },
@@ -18388,6 +19451,19 @@
         {
           "value": 1073741824,
           "name": "VALID"
+        }
+      ]
+    },
+    "enums/pit_control": {
+      "description": "Enum describing pit control modes",
+      "list": [
+        {
+          "value": 0,
+          "name": "Auto"
+        },
+        {
+          "value": 1,
+          "name": "Manual"
         }
       ]
     }
