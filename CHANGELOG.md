@@ -10,9 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
-- Built-in game data updated to the latest AMS2 dedicated server (protocol 99), including the Panoz Esperante GTR-1, renamed formula cars, and the new qualifying stint and lap limit settings.
 
 ### Fixed
+
+
+## [1.4.4] - 2026-12-18
+
+### Changed
+- Built-in game data updated to the latest AMS2 dedicated server (protocol 99), including the Panoz Esperante GTR-1, renamed formula cars, and the new qualifying stint and lap limit settings.
 
 
 ## [1.4.3] - 2026-09-17
