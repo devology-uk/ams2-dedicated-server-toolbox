@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 
+## [1.4.5] - 2026-12-19
+
+### Changed
+- Built-in game data updated for AMS2 v1.7 (protocol 100), including Istanbul, the new Formula Classic Gen5 class and cars, the returning McLaren F1 cars, and the new "switch compound" mandatory pit stop setting.
+
+
 ## [1.4.4] - 2026-12-18
 
 ### Changed

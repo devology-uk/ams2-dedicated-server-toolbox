@@ -34,6 +34,7 @@ const KNOWN_BOOLEAN_FIELDS: Set<string> = new Set([
   'RaceExtraLap',
   'RaceRollingStart',
   'RaceMandatoryPitStops',
+  'RaceMandatoryPitStopsSwitchCompound',
   'RaceFormationLap',
   'DisablePitstopRefuelling',
   // Add any others you identify

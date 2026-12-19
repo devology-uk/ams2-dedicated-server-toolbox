@@ -1,11 +1,11 @@
 {
-  "bundledDataVersion": 4,
+  "bundledDataVersion": 5,
   "version": {
     "build_version": 1,
-    "protocol_version": 99,
+    "protocol_version": 100,
     "lua_version": 301
   },
-  "syncedAt": 1797575566719,
+  "syncedAt": 1797656233251,
   "lists": {
     "attributes/session": {
       "description": "Gameplay attributes associated with a session",
@@ -507,6 +507,12 @@
           "type": "int8",
           "access": "ReadWrite",
           "description": "Minimum tyres required for a valid mandatory stop. 0-4"
+        },
+        {
+          "name": "RaceMandatoryPitStopsSwitchCompound",
+          "type": "int8",
+          "access": "ReadWrite",
+          "description": "If drivers need to switch to a different dry compound for a valid mandatory stop. 0 (disabled), 1 (enabled)"
         },
         {
           "name": "RaceFormationLap",
@@ -1440,6 +1446,11 @@
           "translated_name": "Formula USA Gen1"
         },
         {
+          "value": 2026534228,
+          "name": "F-Classic_Gen5",
+          "translated_name": "Formula Classic Gen5"
+        },
+        {
           "value": 2084530285,
           "name": "F-USA_Gen2",
           "translated_name": "Formula USA Gen2"
@@ -1865,36 +1876,6 @@
       "description": "All known vehicles. Each structure contains the vehicle's id, name and (optionally) class.",
       "list": [
         {
-          "id": -1404454397,
-          "name": "Alpine A424",
-          "class": "LMDh"
-        },
-        {
-          "id": 969706465,
-          "name": "Alpine A110 GT4 Evo",
-          "class": "GT4"
-        },
-        {
-          "id": 1401751841,
-          "name": "Aston Martin DBR9",
-          "class": "GT1_05"
-        },
-        {
-          "id": -615502661,
-          "name": "Aston Martin Valkyrie",
-          "class": "Hypercars"
-        },
-        {
-          "id": -896587240,
-          "name": "Aston Martin Valkyrie Hypercar",
-          "class": "LMDh"
-        },
-        {
-          "id": 1401532035,
-          "name": "Aston Martin Vantage GTE",
-          "class": "GTE"
-        },
-        {
           "id": 1327147786,
           "name": "Aston Martin Vantage GT3 Evo",
           "class": "GT3_Gen2"
@@ -2082,12 +2063,12 @@
         {
           "id": -61299331,
           "name": "McLaren Honda MP4/5B",
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
           "id": 271036494,
           "name": "McLaren Honda MP4/6",
-          "class": "F-Classic_Gen4"
+          "class": "F-Classic_Gen5"
         },
         {
           "id": -520644472,
@@ -2098,6 +2079,26 @@
           "id": -1271841366,
           "name": "McLaren Cosworth MP4/8",
           "class": "F-Hitech_Gen2"
+        },
+        {
+          "id": 1697202411,
+          "name": "McLaren MP4/16",
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": 759947567,
+          "name": "McLaren MP4/20",
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1466589629,
+          "name": "McLaren MP4/23",
+          "class": "F-V8_Gen2"
+        },
+        {
+          "id": 1876598288,
+          "name": "McLaren Honda MP4/5",
+          "class": "F-Classic_Gen3"
         },
         {
           "id": 697161929,
@@ -2158,6 +2159,26 @@
           "id": 121318055,
           "name": "Formula Classic Gen4 Model3",
           "class": "F-Classic_Gen4"
+        },
+        {
+          "id": 657177974,
+          "name": "Formula Classic Gen4 Model4",
+          "class": "F-Classic_Gen4"
+        },
+        {
+          "id": 472731367,
+          "name": "Formula Classic Gen5 Model1",
+          "class": "F-Classic_Gen5"
+        },
+        {
+          "id": 218450709,
+          "name": "Formula Classic Gen5 Model2",
+          "class": "F-Classic_Gen5"
+        },
+        {
+          "id": 1943151168,
+          "name": "Formula Classic Gen5 Model3",
+          "class": "F-Classic_Gen5"
         },
         {
           "id": -546064616,
@@ -3270,204 +3291,6 @@
       "description": "All known vehicles. Each structure contains the vehicle's id, name, (optionally) class and list of all liveries",
       "list": [
         {
-          "id": -1404454397,
-          "name": "Alpine A424",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Alpine A424 #36"
-            },
-            {
-              "id": 51,
-              "name": "Alpine A424 #37"
-            },
-            {
-              "id": 52,
-              "name": "Alpine A424 #38"
-            },
-            {
-              "id": 53,
-              "name": "Alpine A424 #39"
-            }
-          ],
-          "class": "LMDh"
-        },
-        {
-          "id": 969706465,
-          "name": "Alpine A110 GT4 Evo",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Alpine A110 GT4 Evo #36"
-            },
-            {
-              "id": 51,
-              "name": "Alpine A110 GT4 Evo #36b"
-            },
-            {
-              "id": 52,
-              "name": "Alpine A110 GT4 Evo #63"
-            },
-            {
-              "id": 53,
-              "name": "Alpine A110 GT4 Evo #64"
-            },
-            {
-              "id": 54,
-              "name": "Alpine A110 GT4 Evo #65"
-            }
-          ],
-          "class": "GT4"
-        },
-        {
-          "id": 1401751841,
-          "name": "Aston Martin DBR9",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Aston Martin DBR9 #57"
-            },
-            {
-              "id": 51,
-              "name": "Aston Martin DBR9 #58"
-            },
-            {
-              "id": 52,
-              "name": "Aston Martin DBR9 #59"
-            },
-            {
-              "id": 53,
-              "name": "Aston Martin DBR9 #60"
-            },
-            {
-              "id": 54,
-              "name": "Aston Martin DBR9 #62"
-            },
-            {
-              "id": 55,
-              "name": "Aston Martin DBR9 #64"
-            }
-          ],
-          "class": "GT1_05"
-        },
-        {
-          "id": -615502661,
-          "name": "Aston Martin Valkyrie",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Almond Green"
-            },
-            {
-              "id": 51,
-              "name": "Zaffre Blue"
-            },
-            {
-              "id": 52,
-              "name": "Maximum Orange"
-            },
-            {
-              "id": 53,
-              "name": "Ethanol Silver"
-            },
-            {
-              "id": 54,
-              "name": "Iridescent Emerald"
-            },
-            {
-              "id": 55,
-              "name": "Magnetic Silver"
-            },
-            {
-              "id": 56,
-              "name": "Gulf Blue"
-            },
-            {
-              "id": 57,
-              "name": "Lunar White"
-            },
-            {
-              "id": 58,
-              "name": "Mariana Blue"
-            },
-            {
-              "id": 59,
-              "name": "Carbon Blue"
-            },
-            {
-              "id": 60,
-              "name": "Carbon Red"
-            },
-            {
-              "id": 61,
-              "name": "Jet Black"
-            }
-          ],
-          "class": "Hypercars"
-        },
-        {
-          "id": -896587240,
-          "name": "Aston Martin Valkyrie Hypercar",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "Aston Martin Valkyrie Hypercar #23 (IMSA 2025)"
-            },
-            {
-              "id": 51,
-              "name": "Aston Martin Valkyrie Hypercar #007"
-            },
-            {
-              "id": 52,
-              "name": "Aston Martin Valkyrie Hypercar #009"
-            },
-            {
-              "id": 53,
-              "name": "Aston Martin Valkyrie Hypercar #909"
-            }
-          ],
-          "class": "LMDh"
-        },
-        {
-          "id": 1401532035,
-          "name": "Aston Martin Vantage GTE",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "AMR Vantage GTE #007"
-            },
-            {
-              "id": 51,
-              "name": "AMR Vantage GTE #1"
-            },
-            {
-              "id": 52,
-              "name": "AMR Vantage GTE #2"
-            },
-            {
-              "id": 53,
-              "name": "AMR Vantage GTE #5"
-            },
-            {
-              "id": 54,
-              "name": "AMR Vantage GTE #12"
-            },
-            {
-              "id": 55,
-              "name": "AMR Vantage GTE #22"
-            },
-            {
-              "id": 56,
-              "name": "AMR Vantage GTE #30"
-            },
-            {
-              "id": 57,
-              "name": "AMR Vantage GTE #44"
-            }
-          ],
-          "class": "GTE"
-        },
-        {
           "id": 1327147786,
           "name": "Aston Martin Vantage GT3 Evo",
           "liveries": [
@@ -4383,10 +4206,6 @@
             {
               "id": 61,
               "name": "Gunmetal Pearl"
-            },
-            {
-              "id": 65,
-              "name": "Carbon"
             }
           ],
           "class": "Supercars"
@@ -5451,7 +5270,7 @@
               "name": "McLaren MP4/5B #28"
             }
           ],
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
           "id": 271036494,
@@ -5466,7 +5285,7 @@
               "name": "McLaren MP4/6 #2"
             }
           ],
-          "class": "F-Classic_Gen4"
+          "class": "F-Classic_Gen5"
         },
         {
           "id": -520644472,
@@ -5497,6 +5316,66 @@
             }
           ],
           "class": "F-Hitech_Gen2"
+        },
+        {
+          "id": 1697202411,
+          "name": "McLaren MP4/16",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/16 #3"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/16 #4"
+            }
+          ],
+          "class": "F-V10_Gen2"
+        },
+        {
+          "id": 759947567,
+          "name": "McLaren MP4/20",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/20 #9"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/20 #10"
+            }
+          ],
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1466589629,
+          "name": "McLaren MP4/23",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/23 #22"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/23 #23"
+            }
+          ],
+          "class": "F-V8_Gen2"
+        },
+        {
+          "id": 1876598288,
+          "name": "McLaren Honda MP4/5",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/5 #1"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/5 #2"
+            }
+          ],
+          "class": "F-Classic_Gen3"
         },
         {
           "id": 697161929,
@@ -5731,6 +5610,130 @@
           "liveries": [
             {
               "id": 50,
+              "name": "Scuderia Forza #27"
+            },
+            {
+              "id": 51,
+              "name": "Scuderia Forza #28"
+            }
+          ],
+          "class": "F-Classic_Gen3"
+        },
+        {
+          "id": -1662617552,
+          "name": "Formula Classic Gen3 Model2",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "AntLar Racing #29"
+            },
+            {
+              "id": 51,
+              "name": "AntLar Racing #30"
+            }
+          ],
+          "class": "F-Classic_Gen3"
+        },
+        {
+          "id": -1828044943,
+          "name": "Formula Classic Gen3 Model3",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Didcot Racing #5"
+            },
+            {
+              "id": 51,
+              "name": "Didcot Racing #6"
+            }
+          ],
+          "class": "F-Classic_Gen3"
+        },
+        {
+          "id": 264295457,
+          "name": "Formula Classic Gen3 Model4",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Surrey Racing #3"
+            },
+            {
+              "id": 51,
+              "name": "Surrey Racing #4"
+            },
+            {
+              "id": 52,
+              "name": "Bradley Motorsports #7"
+            },
+            {
+              "id": 53,
+              "name": "Bradley Motorsports #8"
+            },
+            {
+              "id": 54,
+              "name": "Bolt-Work G.P. #9"
+            },
+            {
+              "id": 55,
+              "name": "Bolt-Work G.P. #10"
+            },
+            {
+              "id": 56,
+              "name": "Team Hornsey #11"
+            },
+            {
+              "id": 57,
+              "name": "Team Hornsey #12"
+            },
+            {
+              "id": 58,
+              "name": "Newcyan Racing #15"
+            },
+            {
+              "id": 59,
+              "name": "Newcyan Racing #16"
+            },
+            {
+              "id": 60,
+              "name": "United Racing #19"
+            },
+            {
+              "id": 61,
+              "name": "United Racing #20"
+            },
+            {
+              "id": 62,
+              "name": "DLA Scuderia Italia #21"
+            },
+            {
+              "id": 63,
+              "name": "DLA Scuderia Italia #22"
+            },
+            {
+              "id": 64,
+              "name": "Scuderia Faenza Girardi #23"
+            },
+            {
+              "id": 65,
+              "name": "Scuderia Faenza Girardi #24"
+            },
+            {
+              "id": 66,
+              "name": "Lione G.P. #25"
+            },
+            {
+              "id": 67,
+              "name": "Lione G.P. #26"
+            }
+          ],
+          "class": "F-Classic_Gen3"
+        },
+        {
+          "id": 1294128988,
+          "name": "Formula Classic Gen4 Model1",
+          "liveries": [
+            {
+              "id": 50,
               "name": "Team Hornsey #14"
             },
             {
@@ -5754,11 +5757,11 @@
               "name": "Scuderia Forza #36"
             }
           ],
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
-          "id": -1662617552,
-          "name": "Formula Classic Gen3 Model2",
+          "id": 157362639,
+          "name": "Formula Classic Gen4 Model2",
           "liveries": [
             {
               "id": 50,
@@ -5785,11 +5788,11 @@
               "name": "Surrey Racing #26"
             }
           ],
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
-          "id": -1828044943,
-          "name": "Formula Classic Gen3 Model3",
+          "id": 121318055,
+          "name": "Formula Classic Gen4 Model3",
           "liveries": [
             {
               "id": 50,
@@ -5800,11 +5803,11 @@
               "name": "Didcot Racing #6"
             }
           ],
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
-          "id": 264295457,
-          "name": "Formula Classic Gen3 Model4",
+          "id": 657177974,
+          "name": "Formula Classic Gen4 Model4",
           "liveries": [
             {
               "id": 50,
@@ -5847,11 +5850,11 @@
               "name": "Scuderia Faenza Girardi #33"
             }
           ],
-          "class": "F-Classic_Gen3"
+          "class": "F-Classic_Gen4"
         },
         {
-          "id": 1294128988,
-          "name": "Formula Classic Gen4 Model1",
+          "id": 472731367,
+          "name": "Formula Classic Gen5 Model1",
           "liveries": [
             {
               "id": 50,
@@ -5886,11 +5889,11 @@
               "name": "Scuderia Forza #36"
             }
           ],
-          "class": "F-Classic_Gen4"
+          "class": "F-Classic_Gen5"
         },
         {
-          "id": 157362639,
-          "name": "Formula Classic Gen4 Model2",
+          "id": 218450709,
+          "name": "Formula Classic Gen5 Model2",
           "liveries": [
             {
               "id": 50,
@@ -5925,11 +5928,11 @@
               "name": "DLA Scuderia Italia #33"
             }
           ],
-          "class": "F-Classic_Gen4"
+          "class": "F-Classic_Gen5"
         },
         {
-          "id": 121318055,
-          "name": "Formula Classic Gen4 Model3",
+          "id": 1943151168,
+          "name": "Formula Classic Gen5 Model3",
           "liveries": [
             {
               "id": 50,
@@ -5964,7 +5967,7 @@
               "name": "Bolt-Work G.P. #51"
             }
           ],
-          "class": "F-Classic_Gen4"
+          "class": "F-Classic_Gen5"
         },
         {
           "id": -546064616,
@@ -17445,7 +17448,7 @@
         {
           "id": -1899621736,
           "name": "Fontana_SCC",
-          "gridsize": 30,
+          "gridsize": 32,
           "default_day": 30,
           "default_month": 5,
           "default_year": 2022
@@ -17785,6 +17788,14 @@
           "default_day": 1,
           "default_month": 11,
           "default_year": 2020
+        },
+        {
+          "id": 907167774,
+          "name": "Istanbul_GP",
+          "gridsize": 32,
+          "default_day": 10,
+          "default_month": 10,
+          "default_year": 2021
         },
         {
           "id": -89774641,
@@ -18782,16 +18793,16 @@
           "id": 2035789624,
           "name": "Watkins_Glen_S",
           "gridsize": 32,
-          "default_day": 1,
-          "default_month": 10,
+          "default_day": 5,
+          "default_month": 7,
           "default_year": 2021
         },
         {
           "id": -619438500,
           "name": "Watkins_Glen_SIL",
           "gridsize": 32,
-          "default_day": 1,
-          "default_month": 10,
+          "default_day": 24,
+          "default_month": 5,
           "default_year": 2021
         },
         {
@@ -18903,7 +18914,7 @@
           "name": "Watkins_Glen_STT",
           "gridsize": 20,
           "default_day": 1,
-          "default_month": 10,
+          "default_month": 8,
           "default_year": 2021
         }
       ]
