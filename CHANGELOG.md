@@ -10,9 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+- Updated Electron and the database package. Building from source needs Node 22.12 or later.
 - Built-in game data updated to the latest AMS2 dedicated server (protocol 101), including the new S5 class (Milano M52, Porsche 917K and 917LH, Lola T70 MkIIIB) and Le Mans 1971.
 
 ### Fixed
+- The server ignored Steam IDs in exported whitelists and blacklists. If you use either list, export your config again.
 - Alpine and Aston Martin cars missing from the 1.4.5 game data are back.
 
 

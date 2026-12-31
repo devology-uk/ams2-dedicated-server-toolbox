@@ -231,7 +231,7 @@ function parseUnquotedValue(content: string, startIndex: number): ParseResult {
       let j = i + 1;
       while (j < content.length && content[j] === ' ') j++;
       const nextChar = content[j];
-      if (nextChar === '}' || nextChar === ']' || /[a-zA-Z"_]/.test(nextChar)) {
+      if (nextChar === '}' || nextChar === ']' || /[a-zA-Z0-9"_]/.test(nextChar)) {
         break;
       }
     }
@@ -319,12 +319,18 @@ export function serializeHoconValue(value: unknown, indent = 0): string {
   return String(value);
 }
 
+// The server takes a quoted Steam ID for the name of a file, which leaves the list empty and lets everyone in.
+function serializePlayerList(list: unknown): string {
+  return serializeHoconValue(list).replace(/(^|[[,:]\s*)"(\d+)"(?=\s*(,|\n|$))/g, '$1$2');
+}
+
 /**
  * Serialize a ServerConfig object to HOCON-style server.cfg format
  */
 export function serializeServerConfig(config: ServerConfig): string {
   const lines: string[] = [];
   const serializeValue = serializeHoconValue;
+  const playerListKeys = ['blackList', 'whiteList'];
 
   // Skip HOCON dummy comment keys (e.g. "//" : "comment text")
   const SKIP_KEYS = new Set(['//', 'rem', '#']);
@@ -363,7 +369,7 @@ export function serializeServerConfig(config: ServerConfig): string {
       if (key === 'luaApiAddons' && Array.isArray(value)) {
         value = sortAddons(value as string[]);
       }
-      const serialized = serializeValue(value, 0);
+      const serialized = playerListKeys.includes(key) ? serializePlayerList(value) : serializeValue(value, 0);
       lines.push(`${key} : ${serialized}`);
       written.add(key);
     }
