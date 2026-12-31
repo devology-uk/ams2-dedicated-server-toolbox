@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+- Built-in game data updated to the latest AMS2 dedicated server (protocol 101), including the new S5 class (Milano M52, Porsche 917K and 917LH, Lola T70 MkIIIB) and Le Mans 1971.
 
 ### Fixed
+- Alpine and Aston Martin cars missing from the 1.4.5 game data are back.
 
 
 ## [1.4.5] - 2026-12-19

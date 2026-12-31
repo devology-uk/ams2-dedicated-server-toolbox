@@ -1,11 +1,11 @@
 {
-  "bundledDataVersion": 5,
+  "bundledDataVersion": 6,
   "version": {
     "build_version": 1,
-    "protocol_version": 100,
+    "protocol_version": 101,
     "lua_version": 301
   },
-  "syncedAt": 1797656233251,
+  "syncedAt": 1798695185671,
   "lists": {
     "attributes/session": {
       "description": "Gameplay attributes associated with a session",
@@ -1436,6 +1436,11 @@
           "translated_name": "Formula Trainer"
         },
         {
+          "value": 1951870600,
+          "name": "S5",
+          "translated_name": "S5"
+        },
+        {
           "value": 1954678707,
           "name": "LMP2_05",
           "translated_name": "LMP2 2005"
@@ -1876,6 +1881,36 @@
       "description": "All known vehicles. Each structure contains the vehicle's id, name and (optionally) class.",
       "list": [
         {
+          "id": -1404454397,
+          "name": "Alpine A424",
+          "class": "LMDh"
+        },
+        {
+          "id": 969706465,
+          "name": "Alpine A110 GT4 Evo",
+          "class": "GT4"
+        },
+        {
+          "id": 1401751841,
+          "name": "Aston Martin DBR9",
+          "class": "GT1_05"
+        },
+        {
+          "id": -615502661,
+          "name": "Aston Martin Valkyrie",
+          "class": "Hypercars"
+        },
+        {
+          "id": -896587240,
+          "name": "Aston Martin Valkyrie Hypercar",
+          "class": "LMDh"
+        },
+        {
+          "id": 1401532035,
+          "name": "Aston Martin Vantage GTE",
+          "class": "GTE"
+        },
+        {
           "id": 1327147786,
           "name": "Aston Martin Vantage GT3 Evo",
           "class": "GT3_Gen2"
@@ -2061,6 +2096,11 @@
           "class": "F-Classic_Gen2"
         },
         {
+          "id": 1876598288,
+          "name": "McLaren Honda MP4/5",
+          "class": "F-Classic_Gen3"
+        },
+        {
           "id": -61299331,
           "name": "McLaren Honda MP4/5B",
           "class": "F-Classic_Gen4"
@@ -2079,26 +2119,6 @@
           "id": -1271841366,
           "name": "McLaren Cosworth MP4/8",
           "class": "F-Hitech_Gen2"
-        },
-        {
-          "id": 1697202411,
-          "name": "McLaren MP4/16",
-          "class": "F-V10_Gen2"
-        },
-        {
-          "id": 759947567,
-          "name": "McLaren MP4/20",
-          "class": "F-V10_Gen3"
-        },
-        {
-          "id": 1466589629,
-          "name": "McLaren MP4/23",
-          "class": "F-V8_Gen2"
-        },
-        {
-          "id": 1876598288,
-          "name": "McLaren Honda MP4/5",
-          "class": "F-Classic_Gen3"
         },
         {
           "id": 697161929,
@@ -2241,6 +2261,11 @@
           "class": "F-V10_Gen1"
         },
         {
+          "id": 1697202411,
+          "name": "McLaren MP4/16",
+          "class": "F-V10_Gen2"
+        },
+        {
           "id": -1260391192,
           "name": "Formula V8 Gen1 Model1 (M)",
           "class": "F-V8_Gen1"
@@ -2274,6 +2299,16 @@
           "id": -456617409,
           "name": "Formula V10 Gen3 Model1 (B)",
           "class": "F-V10_Gen3"
+        },
+        {
+          "id": 759947567,
+          "name": "McLaren MP4/20",
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1466589629,
+          "name": "McLaren MP4/23",
+          "class": "F-V8_Gen2"
         },
         {
           "id": 1948072701,
@@ -2659,6 +2694,21 @@
           "id": -1941368649,
           "name": "Milano GT36",
           "class": "GT2_05"
+        },
+        {
+          "id": -1866547074,
+          "name": "Milano M52",
+          "class": "S5"
+        },
+        {
+          "id": -1835136516,
+          "name": "Porsche 917K",
+          "class": "S5"
+        },
+        {
+          "id": -1529264129,
+          "name": "Porsche 917LH",
+          "class": "S5"
         },
         {
           "id": -811404968,
@@ -3284,12 +3334,215 @@
           "id": 512055145,
           "name": "Mitsubishi Lancer Evo10 RX",
           "class": "RX"
+        },
+        {
+          "id": -928164037,
+          "name": "Lola T70 MkIIIB",
+          "class": "S5"
         }
       ]
     },
     "liveries": {
       "description": "All known vehicles. Each structure contains the vehicle's id, name, (optionally) class and list of all liveries",
       "list": [
+        {
+          "id": -1404454397,
+          "name": "Alpine A424",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Alpine A424 #36"
+            },
+            {
+              "id": 51,
+              "name": "Alpine A424 #37"
+            },
+            {
+              "id": 52,
+              "name": "Alpine A424 #38"
+            },
+            {
+              "id": 53,
+              "name": "Alpine A424 #39"
+            }
+          ],
+          "class": "LMDh"
+        },
+        {
+          "id": 969706465,
+          "name": "Alpine A110 GT4 Evo",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Alpine A110 GT4 Evo #36"
+            },
+            {
+              "id": 51,
+              "name": "Alpine A110 GT4 Evo #36b"
+            },
+            {
+              "id": 52,
+              "name": "Alpine A110 GT4 Evo #63"
+            },
+            {
+              "id": 53,
+              "name": "Alpine A110 GT4 Evo #64"
+            },
+            {
+              "id": 54,
+              "name": "Alpine A110 GT4 Evo #65"
+            }
+          ],
+          "class": "GT4"
+        },
+        {
+          "id": 1401751841,
+          "name": "Aston Martin DBR9",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Aston Martin DBR9 #57"
+            },
+            {
+              "id": 51,
+              "name": "Aston Martin DBR9 #58"
+            },
+            {
+              "id": 52,
+              "name": "Aston Martin DBR9 #59"
+            },
+            {
+              "id": 53,
+              "name": "Aston Martin DBR9 #60"
+            },
+            {
+              "id": 54,
+              "name": "Aston Martin DBR9 #62"
+            },
+            {
+              "id": 55,
+              "name": "Aston Martin DBR9 #64"
+            }
+          ],
+          "class": "GT1_05"
+        },
+        {
+          "id": -615502661,
+          "name": "Aston Martin Valkyrie",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Almond Green"
+            },
+            {
+              "id": 51,
+              "name": "Zaffre Blue"
+            },
+            {
+              "id": 52,
+              "name": "Maximum Orange"
+            },
+            {
+              "id": 53,
+              "name": "Ethanol Silver"
+            },
+            {
+              "id": 54,
+              "name": "Iridescent Emerald"
+            },
+            {
+              "id": 55,
+              "name": "Magnetic Silver"
+            },
+            {
+              "id": 56,
+              "name": "Gulf Blue"
+            },
+            {
+              "id": 57,
+              "name": "Lunar White"
+            },
+            {
+              "id": 58,
+              "name": "Mariana Blue"
+            },
+            {
+              "id": 59,
+              "name": "Carbon Blue"
+            },
+            {
+              "id": 60,
+              "name": "Carbon Red"
+            },
+            {
+              "id": 61,
+              "name": "Jet Black"
+            }
+          ],
+          "class": "Hypercars"
+        },
+        {
+          "id": -896587240,
+          "name": "Aston Martin Valkyrie Hypercar",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Aston Martin Valkyrie Hypercar #23 (IMSA 2025)"
+            },
+            {
+              "id": 51,
+              "name": "Aston Martin Valkyrie Hypercar #007"
+            },
+            {
+              "id": 52,
+              "name": "Aston Martin Valkyrie Hypercar #009"
+            },
+            {
+              "id": 53,
+              "name": "Aston Martin Valkyrie Hypercar #909"
+            }
+          ],
+          "class": "LMDh"
+        },
+        {
+          "id": 1401532035,
+          "name": "Aston Martin Vantage GTE",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "AMR Vantage GTE #007"
+            },
+            {
+              "id": 51,
+              "name": "AMR Vantage GTE #1"
+            },
+            {
+              "id": 52,
+              "name": "AMR Vantage GTE #2"
+            },
+            {
+              "id": 53,
+              "name": "AMR Vantage GTE #5"
+            },
+            {
+              "id": 54,
+              "name": "AMR Vantage GTE #12"
+            },
+            {
+              "id": 55,
+              "name": "AMR Vantage GTE #22"
+            },
+            {
+              "id": 56,
+              "name": "AMR Vantage GTE #30"
+            },
+            {
+              "id": 57,
+              "name": "AMR Vantage GTE #44"
+            }
+          ],
+          "class": "GTE"
+        },
         {
           "id": 1327147786,
           "name": "Aston Martin Vantage GT3 Evo",
@@ -5258,6 +5511,21 @@
           "class": "F-Classic_Gen2"
         },
         {
+          "id": 1876598288,
+          "name": "McLaren Honda MP4/5",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/5 #1"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/5 #2"
+            }
+          ],
+          "class": "F-Classic_Gen3"
+        },
+        {
           "id": -61299331,
           "name": "McLaren Honda MP4/5B",
           "liveries": [
@@ -5316,66 +5584,6 @@
             }
           ],
           "class": "F-Hitech_Gen2"
-        },
-        {
-          "id": 1697202411,
-          "name": "McLaren MP4/16",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "McLaren MP4/16 #3"
-            },
-            {
-              "id": 51,
-              "name": "McLaren MP4/16 #4"
-            }
-          ],
-          "class": "F-V10_Gen2"
-        },
-        {
-          "id": 759947567,
-          "name": "McLaren MP4/20",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "McLaren MP4/20 #9"
-            },
-            {
-              "id": 51,
-              "name": "McLaren MP4/20 #10"
-            }
-          ],
-          "class": "F-V10_Gen3"
-        },
-        {
-          "id": 1466589629,
-          "name": "McLaren MP4/23",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "McLaren MP4/23 #22"
-            },
-            {
-              "id": 51,
-              "name": "McLaren MP4/23 #23"
-            }
-          ],
-          "class": "F-V8_Gen2"
-        },
-        {
-          "id": 1876598288,
-          "name": "McLaren Honda MP4/5",
-          "liveries": [
-            {
-              "id": 50,
-              "name": "McLaren MP4/5 #1"
-            },
-            {
-              "id": 51,
-              "name": "McLaren MP4/5 #2"
-            }
-          ],
-          "class": "F-Classic_Gen3"
         },
         {
           "id": 697161929,
@@ -6446,6 +6654,21 @@
           "class": "F-V10_Gen1"
         },
         {
+          "id": 1697202411,
+          "name": "McLaren MP4/16",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/16 #3"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/16 #4"
+            }
+          ],
+          "class": "F-V10_Gen2"
+        },
+        {
           "id": -1260391192,
           "name": "Formula V8 Gen1 Model1 (M)",
           "liveries": [
@@ -6789,6 +7012,36 @@
             }
           ],
           "class": "F-V10_Gen3"
+        },
+        {
+          "id": 759947567,
+          "name": "McLaren MP4/20",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/20 #9"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/20 #10"
+            }
+          ],
+          "class": "F-V10_Gen3"
+        },
+        {
+          "id": 1466589629,
+          "name": "McLaren MP4/23",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "McLaren MP4/23 #22"
+            },
+            {
+              "id": 51,
+              "name": "McLaren MP4/23 #23"
+            }
+          ],
+          "class": "F-V8_Gen2"
         },
         {
           "id": 1948072701,
@@ -10700,6 +10953,99 @@
             }
           ],
           "class": "GT2_05"
+        },
+        {
+          "id": -1866547074,
+          "name": "Milano M52",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Milano M52 #43"
+            },
+            {
+              "id": 51,
+              "name": "Milano M52 #55"
+            },
+            {
+              "id": 52,
+              "name": "Milano M52 #65"
+            },
+            {
+              "id": 53,
+              "name": "Milano M52 #77"
+            },
+            {
+              "id": 54,
+              "name": "Milano M52 #87"
+            },
+            {
+              "id": 55,
+              "name": "Milano M52 #98"
+            }
+          ],
+          "class": "S5"
+        },
+        {
+          "id": -1835136516,
+          "name": "Porsche 917K",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Porsche 917K #3"
+            },
+            {
+              "id": 51,
+              "name": "Porsche 917K #18"
+            },
+            {
+              "id": 52,
+              "name": "Porsche 917K #20"
+            },
+            {
+              "id": 53,
+              "name": "Porsche 917K #21"
+            },
+            {
+              "id": 54,
+              "name": "Porsche 917K #23"
+            },
+            {
+              "id": 55,
+              "name": "Porsche 917K #24"
+            },
+            {
+              "id": 56,
+              "name": "Porsche 917K #35"
+            },
+            {
+              "id": 57,
+              "name": "Porsche 917K #37"
+            }
+          ],
+          "class": "S5"
+        },
+        {
+          "id": -1529264129,
+          "name": "Porsche 917LH",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Porsche 917LH #2"
+            },
+            {
+              "id": 51,
+              "name": "Porsche 917LH #25"
+            },
+            {
+              "id": 52,
+              "name": "Porsche 917LH #26"
+            },
+            {
+              "id": 53,
+              "name": "Porsche 917LH #27"
+            }
+          ],
+          "class": "S5"
         },
         {
           "id": -811404968,
@@ -17063,6 +17409,37 @@
             }
           ],
           "class": "RX"
+        },
+        {
+          "id": -928164037,
+          "name": "Lola T70 MkIIIB",
+          "liveries": [
+            {
+              "id": 50,
+              "name": "Lola T70 MkIIIB #1"
+            },
+            {
+              "id": 51,
+              "name": "Lola T70 MkIIIB #5"
+            },
+            {
+              "id": 52,
+              "name": "Lola T70 MkIIIB #10"
+            },
+            {
+              "id": 53,
+              "name": "Lola T70 MkIIIB #16"
+            },
+            {
+              "id": 54,
+              "name": "Lola T70 MkIIIB #17"
+            },
+            {
+              "id": 55,
+              "name": "Lola T70 MkIIIB #56"
+            }
+          ],
+          "class": "S5"
         }
       ]
     },
@@ -17908,6 +18285,14 @@
           "default_day": 5,
           "default_month": 3,
           "default_year": 1976
+        },
+        {
+          "id": 649302532,
+          "name": "Le_Mans_24h_1971",
+          "gridsize": 32,
+          "default_day": 12,
+          "default_month": 6,
+          "default_year": 1971
         },
         {
           "id": 568559152,
