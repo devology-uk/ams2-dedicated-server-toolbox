@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Fixed
+
+
+## [1.5.0] - 2026-12-31
+
+### Added
 - **Whitelist and blacklist editor** in Config Builder's Server Settings: add players by Steam ID, or pick them from your stats.
 
 ### Changed
