@@ -6,6 +6,7 @@ import { InputSwitch } from 'primereact/inputswitch';
 import { Dropdown } from 'primereact/dropdown';
 import { Panel } from 'primereact/panel';
 import type { ServerConfig } from '../../../../shared/types/config';
+import { PlayerAccessPanel } from './PlayerAccessPanel';
 
 interface ServerSettingsFormProps {
   config: ServerConfig;
@@ -216,6 +217,7 @@ export const ServerSettingsForm = ({
         </div>
       </Panel>
 
+      <PlayerAccessPanel config={config} onChange={onChange} />
     </div>
   );
 };

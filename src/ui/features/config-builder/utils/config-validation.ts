@@ -2,6 +2,7 @@
 
 import type { ServerConfig } from '../../../../shared/types/config';
 import { findMissingDependencies } from './lua-addons';
+import { toPlayerListEntries } from './player-list';
 
 // Session flag bit values (stable AMS2 game constants)
 const FLAG_FORCE_IDENTICAL_VEHICLES  = 2;
@@ -10,6 +11,10 @@ const FLAG_FORCE_MULTI_VEHICLE_CLASS = 1024;
 
 function isFlagSet(flags: number | undefined, flag: number): boolean {
   return !!flags && (flags & flag) !== 0;
+}
+
+export function isBlacklistIgnored(config: ServerConfig): boolean {
+  return toPlayerListEntries(config.whiteList).length > 0 && toPlayerListEntries(config.blackList).length > 0;
 }
 
 export type ValidationSeverity = 'error' | 'warn';
@@ -164,6 +169,15 @@ const rules: ValidationRule[] = [
     return {
       severity: 'error',
       message: `Lua API is enabled but ${missing.join(', ')} ${missing.length > 1 ? 'are' : 'is'} not set.`,
+    };
+  },
+
+  // The server only reads the blacklist when the whitelist is empty
+  (config) => {
+    if (!isBlacklistIgnored(config)) return null;
+    return {
+      severity: 'warn',
+      message: 'The server ignores the blacklist while anyone is on the whitelist.',
     };
   },
 

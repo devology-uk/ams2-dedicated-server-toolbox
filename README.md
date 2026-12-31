@@ -6,7 +6,7 @@ Provides a cross platform desktop application aimed at making it easier to confi
 Allows you to connect to the HTTP API of your server to read and cache data from all of the endpoints.  The cached data is presented as a tree structure representing the endpoint hierarchy provided by the HTTP Server.
 
 ## Config Builder
-Allows you to create a configuration set that works for your server then export to a local file.  The tool also allows you to import an existing file as a starting point or simply to analyse it.
+Allows you to create a configuration set that works for your server then export to a local file.  The tool also allows you to import an existing file as a starting point or simply to analyse it.  It includes a whitelist and blacklist editor, so you can control who joins your server by Steam ID or by picking players from your stats.
 
 ## Stats Viewer
 Allows you to open a file produced by the **sms_stats** plugin and analyse the contents.  Once opened a file can be imported to the application database making the data available to the Results Viewer.

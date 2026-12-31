@@ -194,6 +194,9 @@ export interface SmsRotateConfig {
 // ============================================
 // Server Config (root level)
 // ============================================
+// Numbers are Steam IDs, other text is the name of a file holding more of the list.
+export type PlayerList = string | number | Array<string | number> | Record<string, string | number>;
+
 export interface ServerConfig {
   logLevel?: 'debug' | 'info' | 'warning' | 'error';
   eventsLogSize?: number;
@@ -226,8 +229,8 @@ export interface ServerConfig {
   luaOutputRoot?: string;
   luaApiAddons?: string[];
   luaAllowedLibraries?: string[];
-  blackList?: Array<string | number>;
-  whiteList?: Record<string, string | number> | Array<string | number>;
+  blackList?: PlayerList;
+  whiteList?: PlayerList;
   sessionAttributes?: SessionAttributes;
   // Allow extra/unknown keys from parsed configs (e.g. "//" dummy comment entries)
   [key: string]: unknown;
