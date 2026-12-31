@@ -46,7 +46,7 @@ Contributions are welcome! If you'd like to help improve the toolbox, please fol
 
 #### Prerequisites
 
-- [Node.js](https://nodejs.org/) v20 or later
+- [Node.js](https://nodejs.org/) v22.12 or later
 - [npm](https://www.npmjs.com/) (included with Node.js)
 - [Git](https://git-scm.com/)
 - [VS Code](https://code.visualstudio.com/) is the recommended editor for this project

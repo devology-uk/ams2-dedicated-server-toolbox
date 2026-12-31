@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+- Updated Electron and the database package. Building from source needs Node 22.12 or later.
 
 ### Fixed
+- The server ignored Steam IDs in exported whitelists and blacklists. If you use either list, export your config again.
 
 
 ## [1.4.5] - 2026-12-19

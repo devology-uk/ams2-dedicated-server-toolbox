@@ -19,12 +19,10 @@
     "release": "npm run transpile:app && npm run build && electron-builder --publish always",
     "version:patch": "npm version patch && git push origin master --tags",
     "version:minor": "npm version minor && git push origin master --tags",
-    "version:major": "npm version major && git push origin master --tags",
-    "postinstall": "electron-rebuild",
-    "rebuild": "electron-rebuild"
+    "version:major": "npm version major && git push origin master --tags"
   },
   "dependencies": {
-    "better-sqlite3": "^12.6.2",
+    "better-sqlite3": "^13.2.0",
     "cross-env": "^10.1.0",
     "drizzle-orm": "^0.45.1",
     "electron-log": "^5.4.3",
@@ -38,17 +36,16 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@electron/rebuild": "^4.0.3",
     "@eslint/js": "^9.39.1",
-    "@types/better-sqlite3": "^7.6.13",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.10.1",
     "@types/os-utils": "^0.0.4",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
     "drizzle-kit": "^0.31.9",
-    "electron": "^39.2.7",
-    "electron-builder": "^26.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
